@@ -3,6 +3,7 @@ paper:
   subtitle: "A native snapshot instrument — version 0.1.0"
   cover:
     image: "../../output/figures/copper-line-cover.png"
+    alt: "Copper Line symbolic cover: two separate resource pools, each retaining its own unit and accounting period; recorded use plus remaining commitments, with proposals separate. Not measured outcomes."
   version: "0.1.0"
   date: "2026-11-08"
 authors:

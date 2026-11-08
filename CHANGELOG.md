@@ -8,6 +8,8 @@ Adds the descriptive native rule registry, fully prefixed vocabulary and explici
 
 Common-envelope pointers use bare hexadecimal SHA-256 compatible with Witness Register while retaining the complete native report identity. Figure export rejects XML-ineligible text before claiming artifacts, without narrowing the native JSON domain or silently rewriting declared identities.
 
+The manuscript declares source-owned alternative text for its symbolic cover, so configured EPUB export can provide an accessible cover name rather than refusing a nameless image.
+
 The synthetic finite-time input has been exercised through the native CLI report, archive, replay, and envelope paths: exposure [7,7], headroom [1,1], exact report/replay bytes, and complete-report SHA-256 envelope binding. These are reproducible calculations over synthetic declarations, not empirical allocation evidence.
 
 This entry describes the native implementation and verification boundary, not a prior release, deposited publication, DOI, empirical demand study, hosted CI result, or remote publication receipt. Manuscript rendering and any versioned GitHub Release require separate custody.
