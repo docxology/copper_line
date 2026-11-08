@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "copper-line"
+version = "0.1.0"
+description = "Dimensioned finite-resource snapshot arithmetic and visible burden declarations"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE", "LICENSE-PROSE"]
+authors = [{name = "Daniel Ari Friedman", email = "daniel@activeinference.institute"}]
+dependencies = []
+keywords = ["resource allocation", "interval arithmetic", "accountability", "line set"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
+  "Operating System :: OS Independent",
+]
+
+[project.scripts]
+copper-line = "copper_line.cli:main"
+copper-line-figures = "copper_line.figures:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[project.optional-dependencies]
+dev = ["build>=1.2", "pytest>=8.3", "pytest-cov>=6", "ruff>=0.9", "mypy>=1.15"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--cov=copper_line --cov-branch --cov-report=term-missing"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+extend-exclude = ["output"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
+
+[tool.coverage.run]
+source = ["copper_line"]
+branch = true
+
+[tool.coverage.report]
+fail_under = 90
+show_missing = true
+precision = 2

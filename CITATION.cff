@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Cite the exact Copper Line version used. This file declares no DOI or prior deposit."
+title: "The Copper Line: Finite Resources, Explicit Bounds, and Visible Burdens"
+type: software
+version: 0.1.0
+date-released: '2026-11-08'
+abstract: "A standard-library-only instrument for dimensioned finite-resource snapshot arithmetic, separate proposals, and entry-level burden declarations."
+authors:
+  - family-names: Friedman
+    given-names: Daniel Ari
+    orcid: https://orcid.org/0000-0001-6232-9096
+    affiliation: Active Inference Institute
+    email: daniel@activeinference.institute
+license: Apache-2.0
+keywords:
+  - resource allocation
+  - interval arithmetic
+  - burden attribution
+  - accountability

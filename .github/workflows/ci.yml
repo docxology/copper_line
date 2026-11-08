@@ -1,0 +1,51 @@
+name: Native package gates
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.10', '3.11', '3.12', '3.13', '3.14', '3.15']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          allow-prereleases: true
+      - name: Build native distributions
+        run: |
+          python -m pip install --upgrade pip build pytest pytest-cov ruff mypy
+          python -m build
+      - name: Install wheel and exercise consumer behavior
+        run: |
+          python -m pip install dist/*.whl
+          python -m ruff check src tests
+          python -m ruff format --check src tests
+          python -m mypy src/copper_line
+          python -m pytest
+          copper-line report examples/finite-time.json --as-of 2026-11-08
+          copper-line archive examples/finite-time.json --as-of 2026-11-08 --output allocation-archive.json
+          copper-line replay allocation-archive.json
+          copper-line envelope examples/finite-time.json --as-of 2026-11-08
+      - name: Install and exercise source distribution
+        run: |
+          python -m pip uninstall -y copper-line
+          python -m pip install dist/*.tar.gz
+          python -m pytest
+  figures:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - name: Install real renderer and native package
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y librsvg2-bin fonts-dejavu-core
+          python -m pip install .
+      - name: Build native plates with renderer provenance
+        run: copper-line-figures examples/finite-time.json --as-of 2026-11-08 --output output/figures

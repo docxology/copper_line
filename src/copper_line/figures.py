@@ -1,0 +1,120 @@
+"""Deterministic native SVG plates and genuine librsvg raster provenance.
+
+No rendering occurs on import. Raster byte identity requires identical external
+libraries, fonts and environment; the sidecar does not authenticate observations.
+"""
+from __future__ import annotations
+import argparse
+import hashlib
+from html import escape
+import os
+from pathlib import Path
+import platform
+import shutil
+import subprocess
+from .codec import canonical_json, content_digest, exact_date, load_declaration
+from .evaluator import read_allocation
+from .registry import __version__, registry_digest
+from .report import report_to_data
+
+COVER_ID = "copper-line-cover"
+
+
+def _svg(title: str, description: str, lines: list[str]) -> str:
+    height = max(360, 150 + 38 * len(lines))
+    body = "".join(f'<text x="48" y="{140 + i * 38}" font-size="17">{escape(line)}</text>' for i, line in enumerate(lines))
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="{height}" viewBox="0 0 1200 {height}" role="img" aria-labelledby="title description">'
+            f'<title id="title">{escape(title)}</title><desc id="description">{escape(description)}</desc>'
+            f'<rect width="1200" height="{height}" fill="#fffaf5"/>'
+            f'<rect x="18" y="18" width="1164" height="{height - 36}" fill="none" stroke="#452c20" stroke-width="3"/>'
+            f'<g fill="#302018" font-family="sans-serif"><text x="48" y="76" font-size="32">{escape(title)}</text>{body}</g></svg>\n')
+
+
+def native_svgs(report) -> dict[str, tuple[str, str, str, str]]:
+    native = report_to_data(report)
+    caption = "Synthetic or caller-declared snapshot, not an observed allocation. Known subtotals and completeness are shown separately; no cross-pool total."
+    lines = [f'Review {native["as_of"]}: {native["read_state"]}; complete={str(native["complete"]).lower()}']
+    for p in native["pools"]:
+        lines.extend([
+            f'{p["pool_id"]}: {p["state"]}',
+            f'Known exposure [{p["known_exposure_lower"]}, {p["known_exposure_upper"]}] / capacity {p["capacity"]} {p["unit"]}; complete={str(p["complete"]).lower()}',
+            f'Headroom [{p["headroom_lower"]}, {p["headroom_upper"]}]; proposals [{p["known_proposal_lower"]}, {p["known_proposal_upper"]}], complete={str(p["proposals_complete"]).lower()}',
+        ])
+    if not native["pools"]:
+        lines.append("No declared resource pools; no within-limit claim.")
+    cover_caption = "Symbolic cover: outlined compartments represent separate resource pools, not measured amounts or a favorable result."
+    cover = _svg("The Copper Line", cover_caption, ["Finite resources. Explicit bounds. Visible burdens.", "Each pool keeps its own unit and accounting period.", "Use + remaining commitments | proposals separate", "Version 0.1.0 — symbolic cover, not measured outcomes"])
+    compartments = ('<g fill="none" stroke="#452c20" stroke-width="2">'
+                    '<rect x="48" y="280" width="500" height="50"/>'
+                    '<rect x="620" y="280" width="500" height="50" stroke-dasharray="8 4"/></g>'
+                    '<g font-family="sans-serif" font-size="17" fill="#302018">'
+                    '<text x="65" y="312">Pool A: its own unit and period</text>'
+                    '<text x="637" y="312">Pool B: never netted with A</text></g>')
+    cover = cover.removesuffix("</svg>\n") + compartments + "</svg>\n"
+    return {
+        COVER_ID: (cover, "The Copper Line", cover_caption, "fig:copper-cover"),
+        "copper-exposure": (_svg("Copper: native exposure vector", caption, lines), "Native exposure vector", caption, "fig:copper-exposure"),
+    }
+
+
+def build_all(output_dir: Path, *, declaration, as_of, rasterize: bool = True) -> dict:
+    """Project the native reading, then build SVG and optionally real PNG files."""
+    report = read_allocation(declaration, as_of=as_of)
+    native = report_to_data(report)
+    output_dir = Path(output_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
+    converter = None
+    renderer = None
+    if rasterize:
+        requested = os.environ.get("COPPER_LINE_RSVG_CONVERT", "rsvg-convert")
+        converter = shutil.which(requested)
+        if converter is None:
+            raise RuntimeError("Install librsvg (brew install librsvg; apt-get install librsvg2-bin), or set COPPER_LINE_RSVG_CONVERT to its real executable")
+        version = subprocess.run([converter, "--version"], check=True, capture_output=True, text=True).stdout.strip()
+        renderer = {"path": str(Path(converter).resolve()), "version": version,
+                    "executable_sha256": hashlib.sha256(Path(converter).read_bytes()).hexdigest()}
+    entries = []
+    for figure_id, (svg, title, caption, label) in native_svgs(report).items():
+        svg_path = output_dir / f"{figure_id}.svg"
+        svg_path.write_bytes(svg.encode("utf-8"))
+        entry = {"figure_id": figure_id, "label": label, "title": title, "caption": caption, "alt_text": caption,
+                 "filename": svg_path.name, "bytes": svg_path.stat().st_size, "format": "deterministic SVG",
+                 "source": "copper_line native report; cover explicitly symbolic", "generated_by": "copper_line.figures.build_all",
+                 "svg_sha256": hashlib.sha256(svg_path.read_bytes()).hexdigest(), "report_digest": content_digest(native)}
+        if rasterize:
+            png_path = output_dir / f"{figure_id}.png"
+            subprocess.run([converter, str(svg_path), "--output", str(png_path)], check=True)
+            png = png_path.read_bytes()
+            if not png.startswith(b"\x89PNG\r\n\x1a\n"):
+                raise RuntimeError("librsvg did not produce a PNG")
+            provenance = {"schema_version": "copper.raster-provenance/1.0", "renderer": renderer,
+                          "platform": platform.platform(), "python": platform.python_version(),
+                          "environment": {key: os.environ.get(key) for key in ("LANG", "LC_ALL", "FONTCONFIG_FILE", "FONTCONFIG_PATH")},
+                          "svg_sha256": entry["svg_sha256"], "png_sha256": hashlib.sha256(png).hexdigest(),
+                          "report_digest": content_digest(native), "registry_digest": registry_digest(),
+                          "reproduction_boundary": "Same renderer, libraries, fonts and environment required; no portable PNG byte identity or measurement authenticity claimed"}
+            sidecar = output_dir / f"{figure_id}.provenance.json"
+            sidecar.write_text(canonical_json(provenance) + "\n", encoding="utf-8")
+            entry.update({"filename": png_path.name, "bytes": len(png), "format": "PNG with renderer provenance",
+                          "png_sha256": provenance["png_sha256"], "raster_provenance": sidecar.name})
+        entries.append(entry)
+    registry = {"schema_version": "2.0", "package_version": __version__, "registry_digest": registry_digest(),
+                "native_report_digest": content_digest(native), "figures": entries,
+                "cover": dict(next(e for e in entries if e["figure_id"] == COVER_ID))}
+    (output_dir / "figure_registry.json").write_text(canonical_json(registry) + "\n", encoding="utf-8")
+    return registry
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("input", type=Path)
+    parser.add_argument("--as-of", required=True)
+    parser.add_argument("--output", type=Path, default=Path("output/figures"))
+    parser.add_argument("--svg-only", action="store_true", help="emit honest SVG-only registry; no PNG/provenance claim")
+    args = parser.parse_args(argv)
+    build_all(args.output, declaration=load_declaration(args.input.read_bytes()), as_of=exact_date(args.as_of, "as_of"), rasterize=not args.svg_only)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

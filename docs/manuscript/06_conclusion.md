@@ -1,0 +1,5 @@
+# Conclusion
+
+Copper 0.1.0 separates a finite-resource comparison from the judgments it cannot support. Recorded use and explicitly remaining commitments contribute dimensioned interval exposure; proposals remain separate; missing quantities remain unknown; attribution and contestation remain co-present. The evaluator never converts malformed or unroutable cost rows into an optimistic within-limit result. Known lower-bound exceedance survives further unknown exposure, while no exposure and no allocation remain explicit non-success states.
+
+A single staged native reading supports the CLI, accessible report-value plate, lossless supported-input archive, explicit replay, and common envelope. Full content identities bind declaration, policy, diagnostics, quantities, attribution and nonclaims rather than only a favorable projection. They establish correspondence, not authenticity or permission. The result is a small accountable snapshot instrument: what the caller declares can be computed and retained without pretending that capacity arithmetic settles what is fair, consensual, or allowed.

@@ -1,0 +1,15 @@
+# Scope and nonclaims
+
+Copper computes declared snapshot exposure in exact resource pools. It does not verify measurements, estimate quality, bounds containing future use, actual availability, completeness of costs, economic distinctness of different entry IDs, authenticity of source/authorization references, or the contents of any linked resource. Nothing is fetched.
+
+Estimated intervals are declared planning bounds, not statistical confidence intervals. Summing bounds requires no independence claim, but says nothing about whether the supplied bounds are true. A known subtotal upper endpoint is not a finite upper bound on unknown total exposure. A within-limit result is conditional on a complete supported declaration and its supplied capacities, not an assurance that a project is affordable.
+
+A named bearer is not legal liability, affected-party agreement, permission, or evidence of accommodation. Withholding is not a demand for disclosure. Contested amounts remain numerically visible; Copper does not resolve disputes. Missing authority does not erase already recorded use. A canceled-looking reference changes no arithmetic. The instrument reads snapshots, not a transaction ledger: it cannot prove that a revised declaration preserved previously recorded use, avoided double-counting, or disclosed every obligation. The caller supplies commitments explicitly as remaining quantities excluding use.
+
+No cross-pool/unit/currency/period total, conversion, exchange rate, prorating, netting, scheduling, optimization, opportunity-cost pricing, fairness, moral worth, or efficiency score is produced. The review date dates the reading, not an implicit filter. No monetary value is assigned to consent, refusal, dignity, or incomparable resources.
+
+A favorable Copper finding cannot compensate for a Red refusal, infer Violet consent, satisfy Black disciplined work, establish Golden aspiration, remove White absence/protection, prove Silver custody, demonstrate Blue care, certify Green competence, or establish Iron recovery. Witness retains opaque native status; no automatic posture or decision follows. Main's lexical binding/admission is not substantive approval.
+
+Synthetic worked cases are executable specifications, not empirical evidence of consumer demand or field usefulness. Separate packaging is an explicit architectural choice to keep dimensioned arithmetic and its schemas focused, not proof that an extension to another instrument could never work. Ostrom's primary lecture motivates attention to local resource boundaries and rules; it does not validate these arithmetic rules or prove fair allocation.
+
+Archives/replay prove content and calculation correspondence only. Digests are not signatures, proof of source availability, actual historical custody, authentic authorization, or immutable prior declarations. Exporting does not grant publication authority. Copper is private; public-facing companion materials must not reveal private source revisions, paths, native archives, receipts, or protected declarations. Only separately disclosure-reviewed synthetic exports may be used outside authorized custody.
