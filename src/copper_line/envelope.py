@@ -1,4 +1,5 @@
 """Local ten-field common-envelope projection; no cross-line verdict."""
+
 from .archive import checked_report
 from .codec import DeclarationError, content_digest, text
 from .model import CopperReport
@@ -23,9 +24,14 @@ def report_envelope(report: CopperReport, *, source_snapshot_refs: tuple[str, ..
         "review_date": native["as_of"],
         "registry_version": REGISTRY_VERSION,
         "registry_digest": native["registry_digest"],
-        "native_status": {"read_state": native["read_state"], "complete": native["complete"],
-                          "pools": native["pools"], "intake": native["intake"], "burdens": native["burdens"]},
-        "report_ref": "urn:sha256:" + content_digest(native),
+        "native_status": {
+            "read_state": native["read_state"],
+            "complete": native["complete"],
+            "pools": native["pools"],
+            "intake": native["intake"],
+            "burdens": native["burdens"],
+        },
+        "report_ref": content_digest(native),
         "source_snapshot_refs": list(source_snapshot_refs),
         "scope_and_nonclaims": native["scope_and_nonclaims"],
     }

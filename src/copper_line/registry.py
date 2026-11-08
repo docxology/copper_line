@@ -1,4 +1,5 @@
 """The descriptive, non-configurable native arithmetic contract."""
+
 from dataclasses import dataclass
 from .codec import content_digest
 
@@ -15,20 +16,54 @@ class CopperRule:
 
 
 COPPER_RULES = (
-    CopperRule("copper.identity", "intake", "Duplicate pool/entry identities, unknown pools, and unit/period mismatches block complete arithmetic globally; retain every row."),
-    CopperRule("copper.quantities", "intake", "Only nonnegative integer bounds; measured bounds equal; null means unquantified, never zero."),
-    CopperRule("copper.exposure", "account", "Sum recorded use plus explicitly remaining commitments within each exact pool only; proposals separate; no conversion or netting."),
-    CopperRule("copper.capacity", "compare", "Known lower greater than capacity proves exceedance; otherwise incomplete prevents within; complete upper over capacity is uncertain; upper at capacity is within."),
-    CopperRule("copper.empty", "compare", "No exposure rows is no-entries, not within; no pools and no entries is no-allocation."),
-    CopperRule("copper.burden", "attribute", "Preserve bearer attribution, withholding, contestation, sources, commitment and authorization declarations; never infer consent or authority."),
-    CopperRule("copper.snapshot", "scope", "Review date dates a snapshot reading, not a period filter; caller must preserve use across revisions; no historical completeness claim."),
+    CopperRule(
+        "copper.identity",
+        "intake",
+        "Duplicate pool/entry identities, unknown pools, and unit/period mismatches block complete arithmetic globally; retain every row.",
+    ),
+    CopperRule(
+        "copper.quantities",
+        "intake",
+        "Only nonnegative integer bounds; measured bounds equal; null means unquantified, never zero.",
+    ),
+    CopperRule(
+        "copper.exposure",
+        "account",
+        "Sum recorded use plus explicitly remaining commitments within each exact pool only; proposals separate; no conversion or netting.",
+    ),
+    CopperRule(
+        "copper.capacity",
+        "compare",
+        "Known lower greater than capacity proves exceedance; otherwise incomplete prevents within; complete upper over capacity is uncertain; upper at capacity is within.",
+    ),
+    CopperRule(
+        "copper.empty",
+        "compare",
+        "No exposure rows is no-entries, not within; no pools and no entries is no-allocation.",
+    ),
+    CopperRule(
+        "copper.burden",
+        "attribute",
+        "Preserve bearer attribution, withholding, contestation, sources, commitment and authorization declarations; never infer consent or authority.",
+    ),
+    CopperRule(
+        "copper.snapshot",
+        "scope",
+        "Review date dates a snapshot reading, not a period filter; caller must preserve use across revisions; no historical completeness claim.",
+    ),
 )
 
 
 def registry_to_data(registry: tuple[CopperRule, ...]) -> list[dict]:
-    if type(registry) is not tuple or not registry or any(type(rule) is not CopperRule for rule in registry):
+    if (
+        type(registry) is not tuple
+        or not registry
+        or any(type(rule) is not CopperRule for rule in registry)
+    ):
         raise ValueError("expected nonempty tuple of CopperRule")
-    return [{"rule_id": r.rule_id, "stage": r.stage, "requirement": r.requirement} for r in registry]
+    return [
+        {"rule_id": r.rule_id, "stage": r.stage, "requirement": r.requirement} for r in registry
+    ]
 
 
 def registry_digest(registry: tuple[CopperRule, ...] = COPPER_RULES) -> str:

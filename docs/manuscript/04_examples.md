@@ -1,6 +1,6 @@
 # Worked cases and native plates
 
-All examples are synthetic, hand-derived specifications rather than exercised outcomes or actual consumer allocations. The source-owned behavior suite encodes these distinctions; its existence is not a test receipt. The builder obtains the displayed example values by calling the sole native evaluator, not by implementing these equations again.
+All examples are synthetic specifications, not actual consumer allocations or an empirical validation study. C1 has also been exercised through native report, archive, replay, and envelope commands, with exact report/replay correspondence; the other worked values below remain hand-derived expectations. The builder obtains the displayed example values by calling the sole native evaluator, not by implementing these equations again. Private source-bound qualification receipts are separate from manuscript rendering and remote release evidence.
 
 ## C1: finite maintainer time
 

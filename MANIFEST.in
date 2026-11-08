@@ -1,4 +1,4 @@
-include AGENTS.md CITATION.cff CHANGELOG.md LICENSE LICENSE-PROSE README.md
+include AGENTS.md CITATION.cff CHANGELOG.md LICENSE LICENSE-PROSE README.md uv.lock
 recursive-include docs *.md *.yaml *.bib
 recursive-include examples *.json
 recursive-include data *.json

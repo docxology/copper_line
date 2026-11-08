@@ -40,6 +40,8 @@ data = report_to_data(report)
 - `declaration_to_data(declaration)` projects supported typed input; the evaluator revalidates this through the same schema.
 - `canonical_json(value)` sorts object keys, preserves array order, uses compact separators and real UTF-8 text, with no trailing newline. `content_digest(value)` is SHA-256 of those UTF-8 bytes.
 - `archive_report(report)` returns the native lossless archive. `load_archive(payload)` validates shape and content hashes only. `replay_archive(payload)` additionally checks producing-policy compatibility and recomputes the full archive correspondence; it returns `CopperReport`.
-- `report_envelope(report, *, source_snapshot_refs=())` returns the ten-field local common envelope. Snapshot refs must be a tuple of nonempty strings, possibly empty. Report pointer is `urn:sha256:` plus the complete report digest. Native status includes read state, completeness, all per-pool findings, intake, and burden vector. Export never scores permission or authenticates references.
+- `report_envelope(report, *, source_snapshot_refs=())` returns the ten-field local common envelope. Snapshot refs must be a tuple of nonempty strings, possibly empty. `registry_digest` and `report_ref` are bare 64-character lowercase hexadecimal SHA-256; the report pointer binds the complete canonical report without a URI prefix. Native status includes read state, completeness, all per-pool findings, intake, and burden vector. Export never scores permission or authenticates references.
+
+The native figure exporter rejects XML 1.0-ineligible text with `ValueError` before writing SVGs or a successful figure registry. Such strings may remain supported native JSON; figure export never silently rewrites their identities.
 
 See [schema](schema.md) for wire fields and [nonclaims](nonclaims.md) for boundaries. All APIs are deterministic over supplied supported input and explicit review date; none reads a clock or opens a referenced resource.

@@ -36,6 +36,6 @@ Let J(x) be compact JSON with sorted object keys, input-order arrays, no nonfini
 
 $$d_R=h(\text{complete native report}),$$
 
-not a favorable pool projection. The common-envelope `report_ref` is `urn:sha256:` followed by d_R. An attribution/contestation change therefore changes report identity even if numeric exposure is unchanged. The archive digest covers the entire archive except its own digest field.
+not a favorable pool projection. The common-envelope `report_ref` is the bare 64-character lowercase hexadecimal representation of d_R, without a URI prefix. An attribution/contestation change therefore changes report identity even if numeric exposure is unchanged. The archive digest covers the entire archive except its own digest field.
 
 Loading an archive checks exact shapes and content hashes. Explicit replay additionally requires the exact producing native/schema/evaluator/registry policy, reevaluates at the stored date, rebuilds the complete archive, and compares canonical correspondence. Rehashing a changed report cannot make it correspond to an unchanged declaration. A fully self-consistent rewritten declaration is still possible: digests establish content identity, not signed historical authenticity, source truth, or custody. No reference is fetched and no publication authority follows.

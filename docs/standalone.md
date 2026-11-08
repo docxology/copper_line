@@ -29,6 +29,8 @@ Install real librsvg first. `COPPER_LINE_RSVG_CONVERT` may name the executable. 
 
 ## Development and CI
 
-Tests use `unittest`, requiring no third-party runner. After installation, run `python -m unittest discover -s tests -v`. Build with `python -m build`; install wheel, exercise tests/CLI, then independently install the source distribution and exercise consumer behavior. CI does this for each declared interpreter. A separate renderer job actually rasterizes both plates. There is no automatic release, upload, DOI reservation, or deposit workflow.
+The genuine `uv.lock` records the development dependency resolution; runtime dependencies remain empty. For a new development environment, use `uv sync --locked --extra dev --python 3.14`, then run the gates through `.venv/bin/python`. The Python requirement remains ≥3.10; selecting 3.14 for local qualification does not raise the consumer floor.
+
+The full native suite uses pytest, including standard-library `unittest` cases and CLI capture tests. Run `python -m pytest` for branch-inclusive coverage enforcement. Build with `python -m build`; install the wheel and source distribution into separate environments and exercise consumer behavior. CI declares each supported interpreter. Real librsvg tests run when the renderer is installed; the separate renderer job always rasterizes both plates. There is no automatic release, upload, DOI reservation, or deposit workflow.
 
 The native registry is descriptive and versioned, not a policy extension mechanism. Changing evaluator semantics requires a coherent new native/evaluator/schema contract and new archives, not passing arbitrary rules to the reader. Archives from incompatible producing contracts are rejected rather than migrated silently.

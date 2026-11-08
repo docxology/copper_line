@@ -1,12 +1,18 @@
 """Explicit strict JSON boundary; no coercion, reflection, or reference fetching."""
+
 from __future__ import annotations
 
 from datetime import date
 import hashlib
 import json
 from .model import (
-    AllocationDeclaration, CopperAttribution, CopperBasis, CopperEntryKind,
-    QuantityBand, ResourceEntry, ResourcePool,
+    AllocationDeclaration,
+    CopperAttribution,
+    CopperBasis,
+    CopperEntryKind,
+    QuantityBand,
+    ResourceEntry,
+    ResourcePool,
 )
 
 DECLARATION_SCHEMA = "copper.allocation/1.0"
@@ -48,7 +54,9 @@ def primitive(value: object) -> None:
 
 def canonical_json(value: object) -> str:
     primitive(value)
-    return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False)
+    return json.dumps(
+        value, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False
+    )
 
 
 def content_digest(value: object) -> str:
@@ -72,7 +80,9 @@ def strict_json_loads(text: str | bytes) -> object:
             text = text.decode("utf-8", errors="strict")
         if type(text) is not str:
             raise DeclarationError("JSON input must be text or UTF-8 bytes")
-        value = json.loads(text, object_pairs_hook=pairs, parse_constant=forbidden, parse_float=forbidden)
+        value = json.loads(
+            text, object_pairs_hook=pairs, parse_constant=forbidden, parse_float=forbidden
+        )
         primitive(value)
         return value
     except DeclarationError:
@@ -143,13 +153,45 @@ def declaration_from_data(value: object) -> AllocationDeclaration:
     pools = []
     for index, value in enumerate(root["pools"]):
         loc = f"pools[{index}]"
-        row = object_fields(value, {"pool_id", "resource", "unit", "period_start", "period_end", "capacity", "source_ref"}, loc)
+        row = object_fields(
+            value,
+            {"pool_id", "resource", "unit", "period_start", "period_end", "capacity", "source_ref"},
+            loc,
+        )
         start, end = _period(row, loc)
-        pools.append(ResourcePool(text(row["pool_id"], loc), text(row["resource"], loc), text(row["unit"], loc), start, end, integer(row["capacity"], loc), text(row["source_ref"], loc)))
+        pools.append(
+            ResourcePool(
+                text(row["pool_id"], loc),
+                text(row["resource"], loc),
+                text(row["unit"], loc),
+                start,
+                end,
+                integer(row["capacity"], loc),
+                text(row["source_ref"], loc),
+            )
+        )
     entries = []
     for index, value in enumerate(root["entries"]):
         loc = f"entries[{index}]"
-        row = object_fields(value, {"entry_id", "pool_id", "unit", "period_start", "period_end", "kind", "quantity", "bearer_ref", "attribution", "contested", "source_ref", "commitment_ref", "authorization_ref"}, loc)
+        row = object_fields(
+            value,
+            {
+                "entry_id",
+                "pool_id",
+                "unit",
+                "period_start",
+                "period_end",
+                "kind",
+                "quantity",
+                "bearer_ref",
+                "attribution",
+                "contested",
+                "source_ref",
+                "commitment_ref",
+                "authorization_ref",
+            },
+            loc,
+        )
         start, end = _period(row, loc)
         quantity = None
         if row["quantity"] is not None:
@@ -162,10 +204,28 @@ def declaration_from_data(value: object) -> AllocationDeclaration:
         attribution = _enum(CopperAttribution, row["attribution"], loc)
         bearer = optional_text(row["bearer_ref"], loc)
         if (attribution is CopperAttribution.COPPER_ATTRIBUTED) != (bearer is not None):
-            raise DeclarationError(f"{loc}: attributed needs bearer; unattributed/withheld needs null bearer")
+            raise DeclarationError(
+                f"{loc}: attributed needs bearer; unattributed/withheld needs null bearer"
+            )
         if type(row["contested"]) is not bool:
             raise DeclarationError(f"{loc}: contested must be bool")
-        entries.append(ResourceEntry(text(row["entry_id"], loc), text(row["pool_id"], loc), text(row["unit"], loc), start, end, _enum(CopperEntryKind, row["kind"], loc), quantity, bearer, attribution, row["contested"], text(row["source_ref"], loc), optional_text(row["commitment_ref"], loc), optional_text(row["authorization_ref"], loc)))
+        entries.append(
+            ResourceEntry(
+                text(row["entry_id"], loc),
+                text(row["pool_id"], loc),
+                text(row["unit"], loc),
+                start,
+                end,
+                _enum(CopperEntryKind, row["kind"], loc),
+                quantity,
+                bearer,
+                attribution,
+                row["contested"],
+                text(row["source_ref"], loc),
+                optional_text(row["commitment_ref"], loc),
+                optional_text(row["authorization_ref"], loc),
+            )
+        )
     return AllocationDeclaration(subject, tuple(pools), tuple(entries))
 
 
@@ -182,15 +242,60 @@ def band_to_data(band: QuantityBand | None) -> dict | None:
 
 
 def declaration_to_data(declaration: AllocationDeclaration) -> dict:
-    if type(declaration) is not AllocationDeclaration or type(declaration.pools) is not tuple or type(declaration.entries) is not tuple:
+    if (
+        type(declaration) is not AllocationDeclaration
+        or type(declaration.pools) is not tuple
+        or type(declaration.entries) is not tuple
+    ):
         raise DeclarationError("expected frozen AllocationDeclaration with tuple records")
     pools, entries = [], []
     for pool in declaration.pools:
-        if type(pool) is not ResourcePool or type(pool.period_start) is not date or type(pool.period_end) is not date:
+        if (
+            type(pool) is not ResourcePool
+            or type(pool.period_start) is not date
+            or type(pool.period_end) is not date
+        ):
             raise DeclarationError("expected ResourcePool with exact dates")
-        pools.append({"pool_id": pool.pool_id, "resource": pool.resource, "unit": pool.unit, "period_start": pool.period_start.isoformat(), "period_end": pool.period_end.isoformat(), "capacity": pool.capacity, "source_ref": pool.source_ref})
+        pools.append(
+            {
+                "pool_id": pool.pool_id,
+                "resource": pool.resource,
+                "unit": pool.unit,
+                "period_start": pool.period_start.isoformat(),
+                "period_end": pool.period_end.isoformat(),
+                "capacity": pool.capacity,
+                "source_ref": pool.source_ref,
+            }
+        )
     for entry in declaration.entries:
-        if type(entry) is not ResourceEntry or type(entry.kind) is not CopperEntryKind or type(entry.attribution) is not CopperAttribution or type(entry.period_start) is not date or type(entry.period_end) is not date:
+        if (
+            type(entry) is not ResourceEntry
+            or type(entry.kind) is not CopperEntryKind
+            or type(entry.attribution) is not CopperAttribution
+            or type(entry.period_start) is not date
+            or type(entry.period_end) is not date
+        ):
             raise DeclarationError("expected ResourceEntry with native enums and exact dates")
-        entries.append({"entry_id": entry.entry_id, "pool_id": entry.pool_id, "unit": entry.unit, "period_start": entry.period_start.isoformat(), "period_end": entry.period_end.isoformat(), "kind": entry.kind.value, "quantity": band_to_data(entry.quantity), "bearer_ref": entry.bearer_ref, "attribution": entry.attribution.value, "contested": entry.contested, "source_ref": entry.source_ref, "commitment_ref": entry.commitment_ref, "authorization_ref": entry.authorization_ref})
-    return {"schema_version": DECLARATION_SCHEMA, "subject_id": declaration.subject_id, "pools": pools, "entries": entries}
+        entries.append(
+            {
+                "entry_id": entry.entry_id,
+                "pool_id": entry.pool_id,
+                "unit": entry.unit,
+                "period_start": entry.period_start.isoformat(),
+                "period_end": entry.period_end.isoformat(),
+                "kind": entry.kind.value,
+                "quantity": band_to_data(entry.quantity),
+                "bearer_ref": entry.bearer_ref,
+                "attribution": entry.attribution.value,
+                "contested": entry.contested,
+                "source_ref": entry.source_ref,
+                "commitment_ref": entry.commitment_ref,
+                "authorization_ref": entry.authorization_ref,
+            }
+        )
+    return {
+        "schema_version": DECLARATION_SCHEMA,
+        "subject_id": declaration.subject_id,
+        "pools": pools,
+        "entries": entries,
+    }
