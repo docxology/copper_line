@@ -1,16 +1,16 @@
 # The Copper Line
 
-**Version 0.1.0 · November 8, 2026 · native source edition**
+**Version 0.2.0 · November 9, 2026 · private native source edition**
 
 What finite resources are used or committed, who bears those quantities, and where do declared limits or attribution remain open?
 
 Copper reads one explicitly dated allocation snapshot. It adds nonnegative integer intervals for recorded use and **remaining** commitments within each exact resource pool. It preserves proposals, unknown quantities, entry-level attribution, protected attribution, and contestation. It never sums incomparable resources or turns a budget into a fairness, authority, consent, or permission verdict.
 
-This is a new private instrument, not a claim of a previous publication, deposit, DOI, empirical evaluation, or completed release. Actual release custody and generated evidence are separate. No PyPI or deposit automation is configured.
+Version 0.1.0 has a completed private [GitHub source release](https://github.com/docxology/copper_line/releases/tag/v0.1.0). That is not a DOI deposit or empirical evaluation. Current source, generated evidence, and release custody remain distinct; no PyPI or private deposit automation is configured.
 
 ## Install and read independently
 
-Python 3.10–3.15; standard-library-only runtime, no sibling imports or network access. From an authorized local source copy:
+Declared Python floor: 3.10; the CI matrix targets 3.10–3.15. Standard-library-only runtime, no sibling imports or network access. From an authorized local source copy:
 
 ```sh
 python -m pip install .
@@ -45,7 +45,7 @@ Contestation or a missing authorization never subtracts recorded use. A cancella
 - [Native manuscript and publication sources](docs/manuscript/README.md)
 - [Changelog](CHANGELOG.md)
 
-Native source-owned CI builds distributions, exercises installed wheels and source distributions, and enforces lint, formatting, typing, and at least 90% branch-inclusive coverage on Python 3.10–3.15. Run the same gates locally:
+The declared native CI matrix builds distributions, exercises installed wheels and source distributions, and requires lint, formatting, typing, and at least 90% branch-inclusive coverage. Version 0.1.0 passed local qualification, but its hosted native/figure jobs did not start because of the Actions budget; a configured matrix is not evidence that every hosted target ran. Current-version qualification is separate. Run the gates locally:
 
 ```sh
 python -m pip install '.[dev]'

@@ -1,8 +1,8 @@
 # Native manuscript sources
 
-The Copper Line: Finite Resources, Explicit Bounds, and Visible Burdens. Daniel Ari Friedman, Active Inference Institute, ORCID 0000-0001-6232-9096. Version 0.1.0, November 8, 2026. Authored prose CC-BY-4.0; code Apache-2.0.
+The Copper Line: Finite Resources, Explicit Bounds, and Visible Burdens. Daniel Ari Friedman, Active Inference Institute, ORCID 0000-0001-6232-9096. Source version 0.2.0, November 9, 2026. Authored prose CC-BY-4.0; code Apache-2.0.
 
-The manuscript consists of `preamble.md` and numbered sections `00_abstract.md` through `06_conclusion.md`, then `99_references.md`, with `references.bib`. `config.yaml` follows the existing native manuscript configuration pattern and enables PDF/HTML/EPUB in en-US. No DOI or prior publication is declared. The manuscript presents specification and hand-derived examples, not executed results or an empirical validation study.
+The manuscript consists of `preamble.md` and numbered sections `00_abstract.md` through `06_conclusion.md`, then `99_references.md`, with `references.bib`. `config.yaml` follows the existing native manuscript configuration pattern and enables PDF/HTML/EPUB in en-US. The earlier 0.1.0 private GitHub Release is not a DOI deposit or evidence for this edition. The manuscript presents specification and synthetic examples, not an empirical validation study; native tool qualification has separate source-bound receipts.
 
 Before rendering, install the native package and real librsvg and run from the repository root:
 

@@ -1,6 +1,6 @@
-# Public API — Copper 0.1.0
+# Public API — Copper
 
-The package root exports `__version__`, `COPPER_RULES` (tuple of frozen `CopperRule`), `registry_digest(registry=COPPER_RULES)`, and `LINE_SET_BINDING`. The binding descriptor has schema `line-set-binding/1` and exactly the `schema`, `vocabulary_enums`, `registry`, and `digest` fields. The ten-field `data/binding_declaration.json` is a separate LineEntry declaration, with null working position and opus stage until parent admission.
+The package root exports `__version__`, `COPPER_RULES` (tuple of frozen `CopperRule`), `registry_digest(registry=COPPER_RULES)`, and `LINE_SET_BINDING`. The binding descriptor has schema `line-set-binding/1` and exactly the `schema`, `vocabulary_enums`, `registry`, and `digest` fields. The ten-field `data/binding_declaration.json` retains the original standalone admission proposal, including null position/stage. Current family membership and positions are owned by Main's live registry, not this proposal.
 
 All six public Enum classes are root exports: `CopperEntryKind`, `CopperBasis`, `CopperAttribution`, `CopperReadState`, `CopperCapacityState`, and `CopperIntakeCode`. Every member name/value starts `COPPER_`, without aliases. Their complete definitions are in `model.py`.
 
@@ -35,13 +35,17 @@ data = report_to_data(report)
 
 ## Serialization, archive, envelope
 
-- `strict_json_loads(text_or_bytes)` rejects duplicate fields, floats, nonfinite values, invalid UTF-8 and surrogate code points. It returns only the native JSON primitive domain.
+- `strict_json_loads(text_or_bytes)` rejects duplicate fields, floats, nonfinite values, invalid UTF-8 and surrogate code points. It returns only the native JSON primitive domain. Integer tokens are parsed losslessly with a local decimal codec, including magnitudes beyond the interpreter's decimal-string conversion ceiling; process-wide conversion settings are not changed.
 - `declaration_from_data(value)` validates exact declaration shapes; `load_declaration(payload)` composes strict parsing with shape validation.
 - `declaration_to_data(declaration)` projects supported typed input; the evaluator revalidates this through the same schema.
-- `canonical_json(value)` sorts object keys, preserves array order, uses compact separators and real UTF-8 text, with no trailing newline. `content_digest(value)` is SHA-256 of those UTF-8 bytes.
+- `canonical_json(value)` sorts object keys, preserves array order, uses compact separators and real UTF-8 text, with no trailing newline. Integers remain JSON numbers, never tagged objects or strings, with no decimal-digit bound imposed by Copper. Ordinary canonical bytes are unchanged. `content_digest(value)` is SHA-256 of those UTF-8 bytes. Use these native seams rather than a default `json.loads`/`json.dumps` round trip when retaining large integers.
 - `archive_report(report)` returns the native lossless archive. `load_archive(payload)` validates shape and content hashes only. `replay_archive(payload)` additionally checks producing-policy compatibility and recomputes the full archive correspondence; it returns `CopperReport`.
 - `report_envelope(report, *, source_snapshot_refs=())` returns the ten-field local common envelope. Snapshot refs must be a tuple of nonempty strings, possibly empty. `registry_digest` and `report_ref` are bare 64-character lowercase hexadecimal SHA-256; the report pointer binds the complete canonical report without a URI prefix. Native status includes read state, completeness, all per-pool findings, intake, and burden vector. Export never scores permission or authenticates references.
 
 The native figure exporter rejects XML 1.0-ineligible text with `ValueError` before writing SVGs or a successful figure registry. Such strings may remain supported native JSON; figure export never silently rewrites their identities.
 
-See [schema](schema.md) for wire fields and [nonclaims](nonclaims.md) for boundaries. All APIs are deterministic over supplied supported input and explicit review date; none reads a clock or opens a referenced resource.
+`copper_line.figures.build_all(output_dir, *, declaration, as_of, rasterize=True)` derives SVGs from the sole native reading. Pool identity, unit, exact decimal quantities, and inclusive period are retained in full. Text wraps at a fixed readable font size and the canvas grows vertically; state, exposure completeness, and proposal completeness have independent labeled lines. The accessible description also retains the unwrapped values. Null headroom is shown as `null`, not zero.
+
+Generation owns only the fixed figure basenames and `figure_registry.json` in its output directory. Once a supported SVG projection is ready, rebuilding invalidates the previous registry, owned PNGs, and raster sidecars. SVG-only success leaves no owned raster publication; a failed raster generation likewise leaves no owned PNG/sidecar or success registry. Unrelated files survive. The registry is written only after every requested figure completes. This is not an atomic directory swap or a concurrent-reader guarantee. Invalid declarations or XML-ineligible text fail before replacing an existing generation.
+
+See [schema](schema.md) for wire fields and [nonclaims](nonclaims.md) for boundaries. Native evaluation, JSON, and SVG projection are deterministic over supplied supported input and explicit review date; none reads a clock or opens a referenced resource. Raster generation invokes the explicitly selected real renderer and records its environment-dependent provenance; portable PNG byte identity is not claimed.

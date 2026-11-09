@@ -1,6 +1,6 @@
 # Standalone operation
 
-Copper 0.1.0 requires Python ≥3.10, with native CI covering 3.10–3.15. Runtime uses only Python's standard library. An authorized source copy or wheel is sufficient; neither Main nor another instrument is needed. Installation performs no evaluation or reference fetching. Build isolation requires setuptools ≥77; distribution building uses the separate `build` frontend. Those are build dependencies, not allocation-evaluator dependencies.
+Copper requires Python ≥3.10, with native CI covering 3.10–3.15. Runtime uses only Python's standard library. An authorized source copy or wheel is sufficient; neither Main nor another instrument is needed. Installation performs no evaluation or reference fetching. Build isolation requires setuptools ≥77; distribution building uses the separate `build` frontend. Those are build dependencies, not allocation-evaluator dependencies.
 
 ## Commands
 
@@ -15,6 +15,8 @@ copper-line envelope examples/finite-time.json --as-of 2026-11-08 --source-ref s
 
 Every command also works through `python -m copper_line`. Output is canonical UTF-8 JSON followed by one newline. Omit `--output` to write to stdout. No directories are implicitly created for report output. Source-reference values are stored, never fetched. An omitted source reference is permitted for disclosure-reviewed synthetic export, not approval to publish a real private reading.
 
+Integer quantities and signed report headroom are lossless decimal JSON numbers without a native digit-count bound. Native parsing, output, hashing, and figure display do not depend on or change Python's process-wide integer-string conversion limit. Downstream consumers must retain exact integers and admit their decimal length; converting through floats, strings, or a decoder's smaller integer domain does not preserve the native contract.
+
 Exit 0: representable native reading, including exceeded, uncertain, no-entries, and no-allocation findings. It is **not** a favorable allocation verdict. Exit 1: emitted native report/archive/envelope has blocking semantic intake (`COPPER_INPUT_REJECTED`). Exit 2: malformed schema/JSON, invalid caller configuration/date, incompatible/tampered archive, file/encoding error, or argparse usage error; no numeric success report. Native diagnostics use JSON on stderr; argparse retains its ordinary usage diagnostics. Replay retains the original explicit review date.
 
 ## Figures and manuscript
@@ -23,7 +25,9 @@ Exit 0: representable native reading, including exceeded, uncertain, no-entries,
 copper-line-figures examples/finite-time.json --as-of 2026-11-08 --output output/figures
 ```
 
-Install real librsvg first. `COPPER_LINE_RSVG_CONVERT` may name the executable. The builder records its actual version, executable hash, platform, locale/fontconfig environment, native report digest, registry digest, SVG hash, and PNG hash. External library/font inventories are not fully captured; portable PNG byte identity is not claimed. `--svg-only` deliberately does not invent PNGs or provenance. All figure basenames begin `copper-`.
+Install real librsvg first. `COPPER_LINE_RSVG_CONVERT` may name the executable. The builder records its actual version, executable hash, platform, locale/fontconfig environment, native report digest, registry digest, SVG hash, and PNG hash. External library/font inventories are not fully captured; portable PNG byte identity is not claimed. `--svg-only` deliberately does not invent PNGs or provenance. Rebuilding removes only the builder's previous fixed-name PNGs, raster sidecars, and registry before replacement; a failed raster rebuild leaves no old raster publication claim. Unrelated files survive, and the registry is written last. All figure basenames begin `copper-`.
+
+The exposure plate wraps complete identities, units, and decimal quantities at a fixed readable font size, growing vertically instead of truncating text or shrinking fonts. Pool state, exposure completeness, and proposal completeness occupy separate labeled lines, with each pool's inclusive accounting period shown explicitly. Accessible descriptions retain the full unwrapped values. SVG-only generation is not sufficient for the maintained manuscript's fixed PNG paths: run a successful real raster build before rendering.
 
 `docs/manuscript/config.yaml` enables PDF, HTML, and EPUB with en-US metadata. Render it using the authorized existing manuscript pipeline only after native figures are built; the native package does not install or imitate that pipeline. The cover configuration points to the actual generated PNG. Source ownership does not imply a rendered publication exists.
 
