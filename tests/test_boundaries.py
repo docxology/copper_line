@@ -24,7 +24,7 @@ from copper_line import (
     report_to_data,
     strict_json_loads,
 )
-from test_allocation import DAY, declaration, entry, read
+from test_allocation import DAY, declaration, entry, pool, read
 
 
 def rehash(archive):
@@ -37,6 +37,133 @@ def rehash(archive):
 
 
 class BoundaryTests(unittest.TestCase):
+    def test_decimal_codec_preserves_ordinary_canonical_bytes(self):
+        for value in (
+            None,
+            True,
+            False,
+            0,
+            -42,
+            10**40,
+            {"é": ['quote"\\\n\t', "資源𐀀", -123], "a": {"z": None, "b": True}},
+            declaration_to_data(declaration()),
+        ):
+            with self.subTest(value=value):
+                expected = json.dumps(
+                    value,
+                    ensure_ascii=False,
+                    sort_keys=True,
+                    separators=(",", ":"),
+                    allow_nan=False,
+                )
+                self.assertEqual(canonical_json(value), expected)
+                self.assertEqual(strict_json_loads(expected), value)
+
+    def test_decimal_codec_has_no_process_conversion_ceiling_or_string_markers(self):
+        limit_before = getattr(sys, "get_int_max_str_digits", lambda: None)()
+        digits = "1234567890" * 501
+        value = strict_json_loads('{"n":-' + digits + ',"literal":"' + digits + '"}')
+        self.assertIs(type(value["n"]), int)
+        self.assertEqual(value["literal"], digits)
+        self.assertEqual(canonical_json(value), '{"literal":"' + digits + '","n":-' + digits + "}")
+        self.assertEqual(strict_json_loads("-0"), 0)
+        for malformed in ("01", "-01", "+1", "1e3", "1.0"):
+            with self.subTest(malformed=malformed), self.assertRaises(DeclarationError):
+                strict_json_loads(malformed)
+        self.assertEqual(getattr(sys, "get_int_max_str_digits", lambda: None)(), limit_before)
+
+    def test_decimal_sum_crosses_input_digit_boundary_with_complete_custody(self):
+        limit_before = getattr(sys, "get_int_max_str_digits", lambda: None)()
+        for exponent in (4298, 4299):
+            with self.subTest(exponent=exponent):
+                n = 10**exponent
+                original = declaration(
+                    (entry("a", 6 * n, 6 * n), entry("b", 6 * n, 6 * n)),
+                    (pool(capacity=n),),
+                )
+                # Build actual decimal JSON independently of the new encoder.
+                data = declaration_to_data(declaration((entry("a"), entry("b"))))
+                data["pools"][0]["capacity"] = "CAPACITY"
+                for item in data["entries"]:
+                    item["quantity"]["lower"] = "AMOUNT"
+                    item["quantity"]["upper"] = "AMOUNT"
+                payload = json.dumps(data).replace('"CAPACITY"', "1" + "0" * exponent)
+                payload = payload.replace('"AMOUNT"', "6" + "0" * exponent)
+                loaded = load_declaration(payload)
+                self.assertEqual(loaded, original)
+                report = read(loaded)
+                native = report_to_data(report)
+                self.assertEqual(native["pools"][0]["known_exposure_upper"], 12 * n)
+                self.assertEqual(native["pools"][0]["headroom_lower"], -11 * n)
+                encoded = canonical_json(native)
+                self.assertIn('"known_exposure_upper":12' + "0" * exponent, encoded)
+                self.assertEqual(strict_json_loads(encoded), native)
+                self.assertEqual(
+                    report_digest(report), hashlib.sha256(encoded.encode("utf-8")).hexdigest()
+                )
+                archive = archive_report(report)
+                archived = canonical_json(archive)
+                self.assertEqual(load_archive(archived), archive)
+                self.assertEqual(report_to_data(replay_archive(archived)), native)
+                envelope = strict_json_loads(canonical_json(report_envelope(report)))
+                self.assertEqual(
+                    envelope["native_status"],
+                    {
+                        key: native[key]
+                        for key in ("read_state", "complete", "pools", "intake", "burdens")
+                    },
+                )
+                self.assertEqual(envelope["report_ref"], report_digest(report))
+                changed = copy.deepcopy(archive)
+                changed["report"]["pools"][0]["known_exposure_upper"] += 1
+                with self.assertRaises(DeclarationError):
+                    replay_archive(rehash(changed))
+        self.assertEqual(getattr(sys, "get_int_max_str_digits", lambda: None)(), limit_before)
+
+    def test_cli_decimal_report_archive_envelope_and_replay(self):
+        n = 10**4299
+        value = declaration(
+            (entry("a", 6 * n, 6 * n), entry("b", 6 * n, 6 * n)), (pool(capacity=n),)
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / "input.json"
+            source.write_text(canonical_json(declaration_to_data(value)), encoding="utf-8")
+            outputs = {}
+            for verb in ("report", "archive", "envelope"):
+                result = subprocess.run(
+                    [
+                        sys.executable,
+                        "-m",
+                        "copper_line",
+                        verb,
+                        str(source),
+                        "--as-of",
+                        DAY.isoformat(),
+                    ],
+                    capture_output=True,
+                    check=False,
+                )
+                self.assertEqual(result.returncode, 0, result.stderr)
+                outputs[verb] = strict_json_loads(result.stdout)
+            archive_path = Path(directory) / "archive.json"
+            archive_path.write_text(canonical_json(outputs["archive"]), encoding="utf-8")
+            result = subprocess.run(
+                [sys.executable, "-m", "copper_line", "replay", str(archive_path)],
+                capture_output=True,
+                check=False,
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(strict_json_loads(result.stdout), outputs["report"])
+            self.assertEqual(outputs["archive"]["report"], outputs["report"])
+            self.assertEqual(
+                outputs["envelope"]["native_status"],
+                {
+                    key: outputs["report"][key]
+                    for key in ("read_state", "complete", "pools", "intake", "burdens")
+                },
+            )
+            self.assertEqual(outputs["envelope"]["report_ref"], content_digest(outputs["report"]))
+
     def test_strict_numbers_fields_shapes_and_unicode(self):
         for payload in (
             '{"a":1,"a":2}',

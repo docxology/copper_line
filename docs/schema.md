@@ -1,6 +1,8 @@
-# Wire contracts — Copper 0.1.0
+# Wire contracts — Copper
 
 These are native exact-shape schemas, implemented by explicit validators, not permissive interchange objects. All listed object fields are required; unknown fields reject input. Arrays preserve order. Strings must encode as UTF-8 without unpaired surrogates. Identifiers/references/units are nonempty and case-sensitive without Unicode normalization. Duplicate JSON object keys, booleans in numeric fields, floats/exponents, NaN/Infinity, negative quantities, and coercion are rejected. The typed API enforces the same declaration domain.
+
+Native integers have no decimal-digit magnitude bound. Copper parses integer tokens, emits canonical integer tokens, and displays figure quantities with a local lossless decimal codec rather than changing the interpreter's process-wide conversion limit. Input capacities and quantity bounds remain nonnegative; report headroom may be negative. Numbers are never substituted with marker strings or tagged objects. Arithmetic, complete report digests, archives, replay, and envelopes retain the same exact integer values even when a sum has more decimal digits than any input. Consumers must use a lossless integer JSON decoder for this domain; a default decoder with its own digit ceiling may refuse otherwise valid native output.
 
 ## `copper.allocation/1.0`
 

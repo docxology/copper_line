@@ -1,9 +1,9 @@
 cff-version: 1.2.0
-message: "Cite the exact Copper Line version used. This file declares no DOI or prior deposit."
+message: "Cite PRIVATE proposed source version 0.2.0 by authorized repository access and version. Version 0.1.0 had a private GitHub Release, not a DOI deposit. This candidate declares no DOI or deposit authority."
 title: "The Copper Line: Finite Resources, Explicit Bounds, and Visible Burdens"
 type: software
-version: 0.1.0
-date-released: '2026-11-08'
+version: 0.2.0
+date-released: '2026-11-09'
 abstract: "A standard-library-only instrument for dimensioned finite-resource snapshot arithmetic, separate proposals, and entry-level burden declarations."
 authors:
   - family-names: Friedman
@@ -12,6 +12,10 @@ authors:
     affiliation: Active Inference Institute
     email: daniel@activeinference.institute
 license: Apache-2.0
+repository-code: "https://github.com/docxology/copper_line"
+identifiers:
+  - type: url
+    value: "https://github.com/docxology/copper_line"
 keywords:
   - resource allocation
   - interval arithmetic

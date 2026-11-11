@@ -52,11 +52,61 @@ def primitive(value: object) -> None:
     raise DeclarationError("unsupported JSON value (floats are not native quantities)")
 
 
+def _decimal_integer(value: int) -> str:
+    """Spell an integer without the interpreter's decimal conversion ceiling."""
+    if value == 0:
+        return "0"
+    negative = value < 0
+    if negative:
+        value = -value
+    chunks: list[int] = []
+    while value:
+        value, chunk = divmod(value, 1_000_000_000)
+        chunks.append(chunk)
+    return (
+        ("-" if negative else "")
+        + str(chunks[-1])
+        + "".join(f"{chunk:09d}" for chunk in reversed(chunks[:-1]))
+    )
+
+
+def _parse_decimal_integer(token: str) -> int:
+    # json.loads has already enforced JSON's integer grammar.
+    negative = token.startswith("-")
+    digits = token[1:] if negative else token
+    value = 0
+    for start in range(0, len(digits), 9):
+        chunk = digits[start : start + 9]
+        value = value * 10 ** len(chunk) + int(chunk)
+    return -value if negative else value
+
+
+def _encode_primitive(value: object) -> str:
+    if value is None:
+        return "null"
+    if type(value) is bool:
+        return "true" if value else "false"
+    if type(value) is int:
+        return _decimal_integer(value)
+    if type(value) is str:
+        return json.dumps(value, ensure_ascii=False)
+    if type(value) is list:
+        return "[" + ",".join(_encode_primitive(item) for item in value) + "]"
+    if type(value) is dict:
+        return (
+            "{"
+            + ",".join(
+                json.dumps(key, ensure_ascii=False) + ":" + _encode_primitive(value[key])
+                for key in sorted(value)
+            )
+            + "}"
+        )
+    raise DeclarationError("unsupported JSON value")
+
+
 def canonical_json(value: object) -> str:
     primitive(value)
-    return json.dumps(
-        value, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False
-    )
+    return _encode_primitive(value)
 
 
 def content_digest(value: object) -> str:
@@ -81,7 +131,11 @@ def strict_json_loads(text: str | bytes) -> object:
         if type(text) is not str:
             raise DeclarationError("JSON input must be text or UTF-8 bytes")
         value = json.loads(
-            text, object_pairs_hook=pairs, parse_constant=forbidden, parse_float=forbidden
+            text,
+            object_pairs_hook=pairs,
+            parse_constant=forbidden,
+            parse_float=forbidden,
+            parse_int=_parse_decimal_integer,
         )
         primitive(value)
         return value

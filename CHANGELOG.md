@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.0 — 2026-11-09
+
+Parse and encode exact large JSON integers with local decimal chunks across native report, archive, replay, envelope, and figure paths, without changing the interpreter's conversion setting, substituting strings, or narrowing the integer domain. Ordinary canonical encodings and arithmetic semantics remain unchanged.
+
+Wrap complete pool identities, units, and quantities at the existing figure font floor and grow the canvas rather than truncating text. Keep pool state, exposure completeness, and proposal completeness distinct; display inclusive accounting periods and retain full accessible descriptions.
+
+Invalidate only builder-owned PNGs, raster sidecars, and the current figure registry when replacing a supported projection. Write the new registry last and remove partial raster claims on failure; SVG-only rebuilds cannot leave stale owned raster publication. Preserve unrelated files and leave the previous generation untouched when declaration or XML projection is refused. This is not a concurrent-reader or atomic-directory guarantee.
+
+Native schemas and policy identifiers are unchanged. New figure bytes and current artifact generations do not relabel historical evidence or assert a new deposit.
+
 ## 0.1.0 — 2026-11-08
 
 Initial native source edition: frozen dimensioned resource declarations; strict non-coercing JSON intake; per-pool interval accounting of use plus explicitly remaining commitments; independent proposals; conservative unknown/duplicate/unit/period handling; entry-level attribution and contestation without consent or permission inference.

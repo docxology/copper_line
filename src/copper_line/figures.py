@@ -14,12 +14,34 @@ from pathlib import Path
 import platform
 import shutil
 import subprocess
+import unicodedata
 from .codec import canonical_json, content_digest, exact_date, load_declaration
 from .evaluator import read_allocation
 from .registry import __version__, registry_digest
 from .report import report_to_data
 
 COVER_ID = "copper-line-cover"
+WRAP_COLUMNS = 64
+
+
+def _wrapped_lines(value: str) -> list[str]:
+    """Retain every character; reserve two columns for wide Unicode glyphs."""
+    chunks: list[str] = []
+    start = 0
+    columns = 0
+    for index, character in enumerate(value):
+        width = 2 if unicodedata.east_asian_width(character) in ("W", "F") else 1
+        if columns + width > WRAP_COLUMNS:
+            chunks.append(value[start:index])
+            start = index
+            columns = 0
+        columns += width
+    chunks.append(value[start:])
+    return chunks
+
+
+def _xml_text(value: str) -> str:
+    return escape(value).replace("\r", "&#13;")
 
 
 def _svg(title: str, description: str, lines: list[str]) -> str:
@@ -34,17 +56,27 @@ def _svg(title: str, description: str, lines: list[str]) -> str:
             ):
                 continue
             raise ValueError("SVG export requires XML 1.0-compatible text")
-    height = max(360, 150 + 38 * len(lines))
-    body = "".join(
-        f'<text x="48" y="{140 + i * 38}" font-size="17">{escape(line)}</text>'
-        for i, line in enumerate(lines)
-    )
+    wrapped = [_wrapped_lines(line) for line in lines]
+    height = max(360, 150 + 30 * sum(map(len, wrapped)))
+    body: list[str] = []
+    row = 0
+    for index, chunks in enumerate(wrapped):
+        spans = []
+        for chunk in chunks:
+            spans.append(f'<tspan x="48" y="{140 + row * 30}">{_xml_text(chunk)}</tspan>')
+            row += 1
+        body.append(
+            f'<text data-line="{index}" font-size="17" xml:space="preserve">'
+            + "".join(spans)
+            + "</text>"
+        )
+    accessible = description + "\n" + "\n".join(lines)
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="{height}" viewBox="0 0 1200 {height}" role="img" aria-labelledby="title description">'
-        f'<title id="title">{escape(title)}</title><desc id="description">{escape(description)}</desc>'
+        f'<title id="title">{_xml_text(title)}</title><desc id="description">{_xml_text(accessible)}</desc>'
         f'<rect width="1200" height="{height}" fill="#fffaf5"/>'
         f'<rect x="18" y="18" width="1164" height="{height - 36}" fill="none" stroke="#452c20" stroke-width="3"/>'
-        f'<g fill="#302018" font-family="sans-serif"><text x="48" y="76" font-size="32">{escape(title)}</text>{body}</g></svg>\n'
+        f'<g fill="#302018" font-family="monospace"><text x="48" y="76" font-size="32">{_xml_text(title)}</text>{"".join(body)}</g></svg>\n'
     )
 
 
@@ -52,14 +84,23 @@ def native_svgs(report) -> dict[str, tuple[str, str, str, str]]:
     native = report_to_data(report)
     caption = "Synthetic or caller-declared snapshot, not an observed allocation. Known subtotals and completeness are shown separately; no cross-pool total."
     lines = [
-        f"Review {native['as_of']}: {native['read_state']}; complete={str(native['complete']).lower()}"
+        f"Review date: {native['as_of']}",
+        f"Read state: {native['read_state']}",
+        f"Arithmetic complete: {str(native['complete']).lower()}",
     ]
     for p in native["pools"]:
         lines.extend(
             [
-                f"{p['pool_id']}: {p['state']}",
-                f"Known exposure [{p['known_exposure_lower']}, {p['known_exposure_upper']}] / capacity {p['capacity']} {p['unit']}; complete={str(p['complete']).lower()}",
-                f"Headroom [{p['headroom_lower']}, {p['headroom_upper']}]; proposals [{p['known_proposal_lower']}, {p['known_proposal_upper']}], complete={str(p['proposals_complete']).lower()}",
+                f"Pool: {p['pool_id']}",
+                f"State: {p['state']}",
+                f"Exposure complete: {str(p['complete']).lower()}",
+                f"Unit: {p['unit']}",
+                f"Accounting period (inclusive): {p['period_start']} to {p['period_end']}",
+                f"Capacity: {canonical_json(p['capacity'])}",
+                f"Known exposure [{canonical_json(p['known_exposure_lower'])}, {canonical_json(p['known_exposure_upper'])}]",
+                f"Headroom [{canonical_json(p['headroom_lower'])}, {canonical_json(p['headroom_upper'])}]",
+                f"Known proposals [{canonical_json(p['known_proposal_lower'])}, {canonical_json(p['known_proposal_upper'])}]",
+                f"Proposals complete: {str(p['proposals_complete']).lower()}",
             ]
         )
     if not native["pools"]:
@@ -72,7 +113,7 @@ def native_svgs(report) -> dict[str, tuple[str, str, str, str]]:
             "Finite resources. Explicit bounds. Visible burdens.",
             "Each pool keeps its own unit and accounting period.",
             "Use + remaining commitments | proposals separate",
-            "Version 0.1.0 — symbolic cover, not measured outcomes",
+            f"Version {__version__} — symbolic cover, not measured outcomes",
         ],
     )
     compartments = (
@@ -95,13 +136,30 @@ def native_svgs(report) -> dict[str, tuple[str, str, str, str]]:
     }
 
 
+def _invalidate_rasters(output_dir: Path, figure_ids) -> None:
+    (output_dir / "figure_registry.json").unlink(missing_ok=True)
+    for figure_id in figure_ids:
+        for suffix in (".png", ".provenance.json"):
+            (output_dir / (figure_id + suffix)).unlink(missing_ok=True)
+
+
 def build_all(output_dir: Path, *, declaration, as_of, rasterize: bool = True) -> dict:
-    """Project the native reading, then build SVG and optionally real PNG files."""
+    """Replace owned figures; only a complete generation receives a registry."""
     report = read_allocation(declaration, as_of=as_of)
     native = report_to_data(report)
     sources = native_svgs(report)
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
+    _invalidate_rasters(output_dir, sources)
+    try:
+        return _write_figures(output_dir, native, sources, rasterize=rasterize)
+    except BaseException:
+        # Never leave a partial raster generation usable at the fixed PNG paths.
+        _invalidate_rasters(output_dir, sources)
+        raise
+
+
+def _write_figures(output_dir: Path, native, sources, *, rasterize: bool) -> dict:
     converter = None
     renderer = None
     if rasterize:
