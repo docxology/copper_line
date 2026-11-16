@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+Qualify wheel and source-distribution consumers in separate dependency-free environments on Python 3.10–3.15. The standard-library probe checks installed-package custody, version consistency, declared finite-time arithmetic, both CLI entry paths, exact archive replay, and complete-report envelope identity outside the checkout.
+
 ## 0.2.0 — 2026-11-09
 
 Parse and encode exact large JSON integers with local decimal chunks across native report, archive, replay, envelope, and figure paths, without changing the interpreter's conversion setting, substituting strings, or narrowing the integer domain. Ordinary canonical encodings and arithmetic semantics remain unchanged.

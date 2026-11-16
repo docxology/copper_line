@@ -22,19 +22,22 @@ jobs:
       - name: Install wheel and exercise consumer behavior
         run: |
           python -m pip install dist/*.whl
-          python -m ruff check src tests
-          python -m ruff format --check src tests
+          python -m ruff check src tests scripts
+          python -m ruff format --check src tests scripts
           python -m mypy src/copper_line
           python -m pytest
           copper-line report examples/finite-time.json --as-of 2026-11-08
           copper-line archive examples/finite-time.json --as-of 2026-11-08 --output allocation-archive.json
           copper-line replay allocation-archive.json
           copper-line envelope examples/finite-time.json --as-of 2026-11-08
-      - name: Install and exercise source distribution
+      - name: Exercise isolated wheel and source distribution consumers
         run: |
-          python -m pip uninstall -y copper-line
-          python -m pip install dist/*.tar.gz
-          python -m pytest
+          python -m venv "$RUNNER_TEMP/copper-wheel"
+          "$RUNNER_TEMP/copper-wheel/bin/python" -m pip install --no-deps dist/*.whl
+          "$RUNNER_TEMP/copper-wheel/bin/python" -I scripts/check_distribution.py examples/finite-time.json
+          python -m venv "$RUNNER_TEMP/copper-sdist"
+          "$RUNNER_TEMP/copper-sdist/bin/python" -m pip install --no-deps dist/*.tar.gz
+          "$RUNNER_TEMP/copper-sdist/bin/python" -I scripts/check_distribution.py examples/finite-time.json
   figures:
     runs-on: ubuntu-latest
     steps:
