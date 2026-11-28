@@ -38,6 +38,8 @@ Contestation or a missing authorization never subtracts recorded use. A cancella
 
 ## Documentation and reproducibility
 
+The [documentation index](docs/README.md) links the authoritative topic guides.
+
 - [Standalone operation and commands](docs/standalone.md)
 - [Public API](docs/api.md)
 - [Strict schemas, archives, and envelope](docs/schema.md)
