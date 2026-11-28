@@ -29,7 +29,7 @@ Install real librsvg first. `COPPER_LINE_RSVG_CONVERT` may name the executable. 
 
 The exposure plate wraps complete identities, units, and decimal quantities at a fixed readable font size, growing vertically instead of truncating text or shrinking fonts. Pool state, exposure completeness, and proposal completeness occupy separate labeled lines, with each pool's inclusive accounting period shown explicitly. Accessible descriptions retain the full unwrapped values. SVG-only generation is not sufficient for the maintained manuscript's fixed PNG paths: run a successful real raster build before rendering.
 
-`docs/manuscript/config.yaml` enables PDF, HTML, and EPUB with en-US metadata. Render it using the authorized existing manuscript pipeline only after native figures are built; the native package does not install or imitate that pipeline. The cover configuration points to the actual generated PNG. Source ownership does not imply a rendered publication exists.
+The [manuscript runbook](manuscript/README.md#render-and-validate-locally) gives the pinned template commands for PDF, HTML, and EPUB after the native figures are built.
 
 ## Development and CI
 
