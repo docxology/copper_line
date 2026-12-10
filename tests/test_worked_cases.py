@@ -21,12 +21,16 @@ from copper_line import (
 
 
 DAY = date(2026, 11, 8)
-INPUT = Path(__file__).resolve().parents[1] / "examples" / "finite-time.json"
+EXAMPLES = Path(__file__).resolve().parents[1] / "examples"
+
+
+def load_example(name):
+    return load_declaration((EXAMPLES / name).read_bytes())
 
 
 @pytest.fixture
 def finite_time():
-    return load_declaration(INPUT.read_bytes())
+    return load_example("finite-time.json")
 
 
 def measured(value):
@@ -60,48 +64,29 @@ def test_c2_add_commitment(finite_time):
 def test_c3_widen_commitment(finite_time):
     use, commitment = finite_time.entries
     widened = replace(commitment, quantity=QuantityBand(5, 7, CopperBasis.COPPER_ESTIMATED))
-    (pool,) = read_allocation(replace(finite_time, entries=(use, widened)), as_of=DAY).pools
+    submitted = load_example("widened-time.json")
+    assert submitted == replace(finite_time, entries=(use, widened))
+    (pool,) = read_allocation(submitted, as_of=DAY).pools
     assert pool.state is CopperCapacityState.COPPER_LIMIT_UNCERTAIN
     assert pool.complete
     assert endpoints(pool) == ((7, 9), (-1, 1))
 
 
 def test_c4_separate_unit_and_period(finite_time):
-    (november,) = finite_time.pools
-    use, commitment = finite_time.entries
-    december_start, december_end = date(2026, 12, 1), date(2026, 12, 31)
-    december = replace(
-        november,
-        pool_id="maintainer-december",
-        period_start=december_start,
-        period_end=december_end,
-    )
-    cash = replace(november, pool_id="cash", resource="cash", unit="USD-cent", capacity=4000)
-    cash_use = replace(
-        use, entry_id="cash-use", pool_id="cash", unit="USD-cent", quantity=measured(500)
-    )
-    cash_commitment = replace(
-        commitment,
-        entry_id="cash-remaining",
-        pool_id="cash",
-        unit="USD-cent",
-        quantity=measured(1000),
-    )
-    december_use = replace(
-        use,
-        entry_id="december-use",
-        pool_id=december.pool_id,
-        period_start=december_start,
-        period_end=december_end,
-        quantity=measured(1),
-    )
-    submitted = replace(
-        finite_time,
-        pools=(november, cash, december),
-        entries=(*finite_time.entries, cash_use, cash_commitment, december_use),
-    )
+    submitted = load_example("separate-pools.json")
+    assert submitted.pools[:1] == finite_time.pools
+    assert submitted.entries[:2] == finite_time.entries
+    assert [entry.quantity for entry in submitted.entries[2:]] == [
+        measured(500),
+        measured(1000),
+        measured(1),
+    ]
     pools = read_allocation(submitted, as_of=DAY).pools
-    assert [pool.pool_id for pool in pools] == [november.pool_id, cash.pool_id, december.pool_id]
+    assert [(pool.pool_id, pool.capacity, pool.unit, pool.period_start) for pool in pools] == [
+        ("maintainer-november", 8, "person-hour", date(2026, 11, 1)),
+        ("cash", 4000, "USD-cent", date(2026, 11, 1)),
+        ("maintainer-december", 8, "person-hour", date(2026, 12, 1)),
+    ]
     assert all(pool.state is CopperCapacityState.COPPER_WITHIN_DECLARED_LIMIT for pool in pools)
     assert [endpoints(pool) for pool in pools] == [
         ((7, 7), (1, 1)),
@@ -169,6 +154,8 @@ def test_c7_unknown_remaining_commitment(finite_time, known_use, state):
         finite_time,
         entries=(replace(use, quantity=measured(known_use)), replace(commitment, quantity=None)),
     )
+    if known_use == 9:
+        assert submitted == load_example("unknown-commitment.json")
     (pool,) = read_allocation(submitted, as_of=DAY).pools
     assert pool.state is state
     assert not pool.complete

@@ -59,6 +59,13 @@ class FigureTests(unittest.TestCase):
                     for value in expected:
                         self.assertIn(value, labels)
                         self.assertIn(value, registry["cover"]["alt_text"])
+                    exposure = next(
+                        entry
+                        for entry in registry["figures"]
+                        if entry["figure_id"] == "copper-exposure"
+                    )
+                    self.assertIn("Capacity: 8", exposure["alt_text"])
+                    self.assertIn("Unit: person-hour", exposure["alt_text"])
 
     def test_svg_output_changes_with_native_capacity_finding(self):
         with tempfile.TemporaryDirectory() as directory:

@@ -209,13 +209,14 @@ def native_svgs(report) -> dict[str, tuple[str, str, str, str]]:
         )
     if not native["pools"]:
         lines.append("No declared resource pools; no within-limit claim.")
+    exposure_alt = " ".join((caption, *lines))
     cover, cover_caption = _cover_svg(native)
     return {
         COVER_ID: (cover, "The Copper Line", cover_caption, "fig:copper-cover"),
         "copper-exposure": (
             _svg("Copper: native exposure vector", caption, lines),
             "Native exposure vector",
-            caption,
+            exposure_alt,
             "fig:copper-exposure",
         ),
     }

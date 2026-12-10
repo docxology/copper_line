@@ -2,7 +2,7 @@
 
 A declaration that work has a budget does not answer whether recorded use and remaining commitments fit the named finite pool. A declaration that someone owns an obligation does not show the amount borne, whether attribution is protected, or whether the bearer contests it. Copper makes those two surfaces—dimensioned exposure and declared burden—readable without treating one as proof of the other.
 
-The unit of analysis is one caller-authored snapshot with an explicit subject and review date. A pool is not a universal currency: eight person-hours and four thousand cents are different declarations, not 4,008 interchangeable resources. Even two pools naming the same unit remain separate when identity or accounting period differs. Copper therefore refuses grand totals and netting. It neither optimizes the allocation nor tells the caller what should be valued.
+The unit of analysis is one caller-authored snapshot with an explicit subject and review date. Eight person-hours and four thousand cents occupy separate pools. Even two pools naming the same unit remain separate when identity or accounting period differs. The evaluator returns one comparison per pool and leaves judgments about what to value to the caller.
 
 Ostrom's Nobel lecture discusses locally specific institutions, resource boundaries, and the distinction between resource characteristics and property-rights regimes [@ostrom2009]. Those observations motivate explicit local boundaries and actor/resource-unit declarations here. They do not establish that Copper's model is sufficient for governing common resources, that an allocation is fair, or that numerical capacity determines property rights. This manuscript does not attribute the software's interval rules to that lecture.
 

@@ -4,19 +4,24 @@
 
 The manuscript consists of `preamble.md` and numbered sections `00_abstract.md` through `06_conclusion.md`, then `99_references.md`, with `references.bib`. `config.yaml` enables PDF, HTML, and EPUB in en-US. The [release history](../../CHANGELOG.md#github-release-history) records the private 0.1.0 and 0.2.0 source releases. The manuscript presents the specification and synthetic controls. Exact-source native qualification and Template builds have separate receipts.
 
-## Prepare figures
+## Generate figures and worked reports
 
 Install the native package in the project environment with `python -m pip install .` and install librsvg so `rsvg-convert` is on `PATH`. Run from the project root.
 
 ```sh
 python -m copper_line.figures examples/finite-time.json --as-of 2026-11-08 --output output/figures
+mkdir -p output/data
+for example in finite-time widened-time separate-pools unknown-commitment; do
+  python -m copper_line report "examples/$example.json" --as-of 2026-11-08 \
+    --output "output/data/copper-$example.report.json"
+done
 ```
 
-The builder writes `copper-line-cover.svg/.png`, `copper-exposure.svg/.png`, real PNG provenance sidecars, and `figure_registry.json` schema 2.0. Both plates consume the native report for `examples/finite-time.json`. The graphical abstract follows the first pool through input, arithmetic, and output. The report plate presents every pool's capacity finding, with labels for known subtotals and completeness. Figure labels are `fig:copper-cover` and `fig:copper-exposure`. The registry records descriptions, and `config.yaml` supplies the C1 cover's alternative text. The configured cover image is `../../output/figures/copper-line-cover.png` relative to this directory.
+The builder writes `copper-line-cover.svg/.png`, `copper-exposure.svg/.png`, real PNG provenance sidecars, and `figure_registry.json` schema 2.0. Both plates consume the native report for `examples/finite-time.json`. The graphical abstract follows the first pool through input, arithmetic, and output. The report plate presents every pool's capacity finding, with labels for known subtotals and completeness. Figure labels are `fig:copper-cover` and `fig:copper-exposure`. The registry records descriptions, and `config.yaml` supplies the C1 cover's alternative text. The configured cover image is `../../output/figures/copper-line-cover.png` relative to this directory. The CLI-generated reports in `output/data` supply the worked numbers to the Template evidence registry and use the same inputs as the native case tests.
 
 ## Render and validate locally
 
-Use the pinned template in a separate checkout and install its [system prerequisites](https://github.com/docxology/template/blob/87704feae0a4490ef7dad9c931d268e8c30273c2/START_HERE.md#step-0-install-prerequisites). Put a `pandoc-crossref` binary built for your Pandoc version on `PATH`. Run from the Copper project root after generating the figures.
+Use the pinned template in a separate checkout and install its [system prerequisites](https://github.com/docxology/template/blob/87704feae0a4490ef7dad9c931d268e8c30273c2/START_HERE.md#step-0-install-prerequisites). Put a `pandoc-crossref` binary built for your Pandoc version on `PATH`. Run from the Copper project root after generating the figures and worked reports.
 
 ```sh
 project_checkout="$(pwd -P)"
