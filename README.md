@@ -1,29 +1,31 @@
-# The Copper Line
+# Reading Declared Resource Use and Commitments with Copper Line
 
-**Version 0.2.0 · November 9, 2026 · private native source edition**
+**Source version 0.3.0**
 
-What finite resources are used or committed, who bears those quantities, and where do declared limits or attribution remain open?
+Project maintainers and reviewers can use Copper to see which finite resources a snapshot records as used or committed, which limits the supplied bounds support, and what the entries say about bearers.
 
 Copper reads one explicitly dated allocation snapshot. It adds nonnegative integer intervals for recorded use and **remaining** commitments within each exact resource pool. It preserves proposals, unknown quantities, entry-level attribution, protected attribution, and contestation. It never sums incomparable resources or turns a budget into a fairness, authority, consent, or permission verdict.
 
-Version 0.1.0 has a completed private [GitHub source release](https://github.com/docxology/copper_line/releases/tag/v0.1.0). That is not a DOI deposit or empirical evaluation. Current source, generated evidence, and release custody remain distinct; no PyPI or private deposit automation is configured.
+The [release history](CHANGELOG.md#github-release-history) records the private 0.2.0 and 0.1.0 GitHub source releases and their asset counts. This source edition's build and disclosure evidence belongs to its own release packet.
 
 ## Install and read independently
 
-Declared Python floor: 3.10; the CI matrix targets 3.10–3.15. Standard-library-only runtime, no sibling imports or network access. From an authorized local source copy:
+Use Python 3.10 or later, Git, and a shell. Installation builds the package with setuptools. The installed reader uses only the Python standard library and works offline. With repository access, run:
 
 ```sh
-python -m pip install .
-copper-line report examples/finite-time.json --as-of 2026-11-08
-python -m copper_line report examples/finite-time.json --as-of 2026-11-08
+git clone https://github.com/docxology/copper_line.git
+cd copper_line
+python3 -m venv .venv
+.venv/bin/python -m pip install .
+.venv/bin/copper-line report examples/finite-time.json --as-of 2026-11-08
 ```
 
 The synthetic example declares capacity 8 person-hours, use 2, and remaining commitment 5. Hand-derived expectation: exposure [7,7], headroom [1,1], `COPPER_WITHIN_DECLARED_LIMIT`. This is calculation from declarations, not an observed real allocation. `--as-of` dates the reading; it does not filter the inclusive accounting period.
 
 ```sh
-copper-line archive examples/finite-time.json --as-of 2026-11-08 --output allocation-archive.json
-copper-line replay allocation-archive.json
-copper-line envelope examples/finite-time.json --as-of 2026-11-08 --output allocation-envelope.json
+.venv/bin/copper-line archive examples/finite-time.json --as-of 2026-11-08 --output allocation-archive.json
+.venv/bin/copper-line replay allocation-archive.json
+.venv/bin/copper-line envelope examples/finite-time.json --as-of 2026-11-08 --output allocation-envelope.json
 ```
 
 Envelope source references may be empty for disclosure-reviewed synthetic export. Neither empty nor supplied references authenticate content or approve disclosure. A private report/archive can contain protected bearer references; do not publish it merely because an envelope can be computed.
@@ -47,26 +49,24 @@ The [documentation index](docs/README.md) links the authoritative topic guides.
 - [Native manuscript and publication sources](docs/manuscript/README.md)
 - [Changelog](CHANGELOG.md)
 
-The declared native CI matrix builds distributions, exercises installed wheels and source distributions, and requires lint, formatting, typing, and at least 90% branch-inclusive coverage. Version 0.1.0 passed local qualification, but its hosted native/figure jobs did not start because of the Actions budget; a configured matrix is not evidence that every hosted target ran. Current-version qualification is separate. Run the gates locally:
+The source workflow defines native jobs for Python 3.10–3.15, separate installed wheel and source distribution checks, and a real-librsvg figure job. See [development and CI](docs/standalone.md#development-and-ci) for the lock, commands, and coverage floor. Run the authored gates at the locked qualification runtime:
 
 ```sh
-python -m pip install '.[dev]'
-python -m ruff check src tests
-python -m ruff format --check src tests
-python -m mypy src/copper_line
-python -m pytest
-python -m build
-python -m pip install --force-reinstall --no-deps dist/*.whl
-copper-line report examples/finite-time.json --as-of 2026-11-08
+uv sync --locked --extra dev --python 3.15.2
+uv run --no-sync ruff check src tests scripts
+uv run --no-sync ruff format --check src tests scripts
+uv run --no-sync mypy src/copper_line
+uv run --no-sync pytest
+uv run --no-sync python -m build
 ```
 
 Build native figures using real librsvg (macOS: `brew install librsvg`; Debian/Ubuntu: `apt-get install librsvg2-bin`):
 
 ```sh
-copper-line-figures examples/finite-time.json --as-of 2026-11-08 --output output/figures
+uv run --no-sync copper-line-figures examples/finite-time.json --as-of 2026-11-08 --output output/figures
 ```
 
-This emits deterministic SVG, real PNG, renderer/environment/source/output sidecars, and figure registry 2.0. `--svg-only` emits only honest SVG evidence. The cover is symbolic, not measured. Manuscript PDF/HTML/EPUB rendering belongs to the external publication toolchain, not runtime dependencies.
+The cover follows the worked snapshot from pool declaration through included rows to reported bounds. The exposure plate labels known subtotals, completeness, and signed headroom. The figures use the same native report as the CLI and emit deterministic SVG, real PNG, renderer provenance and figure registry 2.0. `--svg-only` emits SVG and its registry. The [manuscript guide](docs/manuscript/README.md#render-and-validate-locally) gives the separate PDF, HTML and EPUB workflow.
 
 ## Relationship to the family
 
@@ -76,4 +76,4 @@ Copper owns dimensioned allocation arithmetic, not Black method coverage, Golden
 
 Daniel Ari Friedman · [ORCID 0000-0001-6232-9096](https://orcid.org/0000-0001-6232-9096) · Active Inference Institute · daniel@activeinference.institute.
 
-Code: [Apache-2.0](LICENSE). Authored prose and original figure designs: [CC-BY-4.0](LICENSE-PROSE). See `CITATION.cff`; no DOI is asserted.
+Code uses [Apache-2.0](LICENSE). Authored prose and original figure designs use [CC-BY-4.0](LICENSE-PROSE). Citation metadata is in [CITATION.cff](CITATION.cff).

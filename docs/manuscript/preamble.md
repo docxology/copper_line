@@ -1,6 +1,6 @@
 ---
-title: "The Copper Line: Finite Resources, Explicit Bounds, and Visible Burdens"
+title: "Reading Declared Resource Use and Commitments with Copper Line"
 author: "Daniel Ari Friedman"
-date: "2026-11-09"
+date: "2026-12-10"
 lang: en-US
 ---

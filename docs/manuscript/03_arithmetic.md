@@ -1,4 +1,4 @@
-# Arithmetic, precedence, and content identity
+# Check bounds and bind the complete report
 
 ## Complete and partial exposure
 
@@ -27,6 +27,8 @@ For complete, nonempty exposure, signed headroom is
 $$H_p=[capacity_p-U_p,\ capacity_p-L_p].$$
 
 Its negative endpoints are retained. Incomplete or absent exposure has null headroom; Copper does not invent zero or an unbounded JSON number. Proposal bounds are summed separately over valid proposal entries, with independent completeness. A null proposal leaves exposure unchanged but makes proposal completeness false. No operation combines different pools, even those with identical unit labels. Interval summation makes no probability or independence assumption; the truth and quality of bounds remain unverified.
+
+For capacity 8, complete exposure [7, 9] gives headroom [−1, 1] because the largest possible exposure yields the least headroom. A known subtotal [9, 9] plus an unknown commitment proves exceedance because every admissible amount for that commitment is nonnegative. The subtotal's upper endpoint still bounds only the quantified rows, so both headroom endpoints are null. A separate unknown proposal leaves [7, 7] exposure and [1, 1] headroom in the baseline unchanged. The C3 and C7 executable controls exercise these cases.
 
 ## Reports and reproducible identities
 

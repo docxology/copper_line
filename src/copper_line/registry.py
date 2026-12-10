@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 from .codec import content_digest
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"
 EVALUATOR_VERSION = "copper.dimensioned-exposure/1.0"
 REGISTRY_VERSION = "copper.rules/1.0"
 

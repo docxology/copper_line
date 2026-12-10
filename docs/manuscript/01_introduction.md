@@ -1,4 +1,4 @@
-# Introduction
+# Read one declared allocation
 
 A declaration that work has a budget does not answer whether recorded use and remaining commitments fit the named finite pool. A declaration that someone owns an obligation does not show the amount borne, whether attribution is protected, or whether the bearer contests it. Copper makes those two surfaces—dimensioned exposure and declared burden—readable without treating one as proof of the other.
 
@@ -8,6 +8,12 @@ Ostrom's Nobel lecture discusses locally specific institutions, resource boundar
 
 Copper is deliberately narrower than a financial ledger, transaction system, or generic policy platform. It reads explicitly remaining commitments rather than deriving balances from a history of payments and cancellations. A reference called “authorized” remains a caller assertion. A protected bearer remains protected. A disputed charge is not erased by dispute, and a favorable subtotal does not settle it.
 
-Within the line family, Copper adds this dimensioned arithmetic without taking over another native job. Black remains disciplined-work coverage; Golden remains directional aspiration; White remains absence and protected withholding; Silver remains custody and succession; Blue remains ongoing care; Green remains deliberate development; Iron remains scenario-bound recovery-target comparison. Red refusal and Violet consent are noncompensatory boundaries: ample capacity cannot clear refusal or manufacture agreement. Witness may retain a Copper report by value without interpreting it, while Main can bind the published vocabulary and registry without running its evaluator.
+## Adjacent methods and scope choices
 
-Separate packaging is a dated architectural choice to keep this arithmetic and its input/archive schemas focused. A typed extension elsewhere could represent the same quantities; lexical uniqueness does not prove conceptual necessity. The synthetic examples in this manuscript are discriminating executable specifications, not observed consumer cases, a usability study, or proof that historical empirical admission requirements have been met.
+Moore's interval arithmetic defines addition over bounded intervals [@moore1966]. Copper uses the same endpoint calculation for each admissible finite amount. Its additional semantics come from the resource keys, the exposure/proposal partition, and the completeness flag. For a partially known pool, the finite sum of known upper endpoints describes only the quantified rows. The specification's lower-bound exceedance follows from the nonnegativity of the other entries.
+
+XBRL Dimensions defines how reporting facts carry explicit or typed dimensional context [@xbrl2012]. A reporting system could carry pool identity, unit, and period in that style and calculate the same quantities by applying Copper's admission and unknown-amount rules. The Dimensions specification supplies a representation and validation language. Copper supplies a specific arithmetic and burden contract for one snapshot.
+
+Critical-path planning models activity dependencies to reason about schedules [@kelley1961]. It can answer when dependent work can finish given a modeled project network. Copper asks how declarations compare within an accounting period and has no activity dependency graph. A within-limit result provides no conclusion about schedule feasibility.
+
+The Line Set admission considered typed allocation records on Black or Blue as a strong alternative to separate packaging [@lineset2026]. Either could preserve the same arithmetic given the same dimensions, quantities, and states. The architectural choice puts the dimensioned allocation API and archive schema in Copper while Black represents work coverage and Blue represents ongoing care. Witness can retain the envelope by value and Line Set binds the published vocabulary and registry. Testing usefulness with actual maintainers would require a separate study.

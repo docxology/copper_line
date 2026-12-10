@@ -1,33 +1,31 @@
-# Worked cases and native plates
+# Follow the finite-time example
 
-All examples are synthetic specifications, not actual consumer allocations or an empirical validation study. C1 has also been exercised through native report, archive, replay, and envelope commands, with exact report/replay correspondence; the other worked values below remain hand-derived expectations. The builder obtains the displayed example values by calling the sole native evaluator, not by implementing these equations again. Private source-bound qualification receipts are separate from manuscript rendering and remote release evidence.
+The cases start from `examples/finite-time.json` and a review date of November 8, 2026. The declaration is synthetic. It gives a maintainer eight person-hours for November 1–30, with two hours used and a separate commitment of five remaining hours. Adding 2 + 5 gives exposure [7, 7]. Subtracting from 8 gives signed headroom [1, 1]. The native state is `COPPER_WITHIN_DECLARED_LIMIT`. The two entries name the same synthetic role, while their numeric contribution comes from their separately declared amounts.
 
-## C1: finite maintainer time
+To reproduce C1, install the package and run `copper-line report examples/finite-time.json --as-of 2026-11-08`. The `archive`, `replay`, and `envelope` commands in the standalone guide preserve or bind that same native report. Run `uv run --no-sync pytest --no-cov tests/test_worked_cases.py` after the locked developer setup to execute the baseline and changed cases. The tests apply each change to the original fixture and compare the output with independently derived bounds.
 
-`examples/finite-time.json` declares one pool of eight person-hours for November 1–30, 2026. Recorded use is measured [2,2]; a separate remaining commitment is estimated [5,5], already excluding the recorded use. At review date November 8, 2026, the expected exposure is [7,7], signed headroom [1,1], within the declared limit. Naming the same maintainer-role bearer on both entries does not charge twice beyond those two amounts and does not prove consent.
+## Change the amounts or dimensions
 
-## C2–C3: amounts change without changing labels
+| Case | Change to C1 | Result in the November pool |
+| --- | --- | --- |
+| C2 | Add a separate remaining commitment of 3 person-hours | Complete exposure [10, 10], signed headroom [−2, −2], exceeded |
+| C3 | Widen the original remaining band to [5, 7] | Complete exposure [7, 9], signed headroom [−1, 1], uncertain |
+| C4 | Add one November cash pool and a December time pool | November time stays at [7, 7] exposure and [1, 1] headroom |
 
-Add a separate remaining commitment [3,3] in the same pool: expected exposure [10,10], headroom [−2,−2], exceeded. Alternatively change only the original remaining band to [5,7]: exposure [7,9], headroom [−1,1], uncertain. The same method, custody, or care labels could be present in both cases; Copper's distinction is in the dimensional comparison, not label coverage. No sibling evaluator is invoked or modified by this comparison.
+In C4, the cash pool declares 4,000 U.S. cents of capacity, 500 used and 1,000 committed. It reads [1,500, 1,500] exposure and [2,500, 2,500] headroom. The December pool declares eight person-hours and one used. It reads [1, 1] exposure and [7, 7] headroom. The three comparisons remain separate even though both time pools use person-hours. The review date does not filter the December period out of the snapshot.
 
-## C4: independent money pool
+## Read attribution, intake, and unknowns
 
-Add a USD-cent pool of capacity 4,000 with use 500 and remaining commitment 1,000. Its exposure is [1,500,1,500], headroom [2,500,2,500] USD-cent. The time pool remains separate. There is no “1,507 resources” total, no exchange rate, and no offset of a time deficit against unused cents. A second time pool for December is also separate even if it repeats the same unit label.
+**C5.** Mark the remaining commitment contested, withhold its bearer, or do both. All three changes preserve the capacity finding, including [7, 7] exposure and [1, 1] headroom. The full report digest changes. The burden records retain the applicable contestation and null protected bearer, while the capacity state describes only the declared values.
 
-## C5: contestation and protected attribution
+**C6.** Submit both a person-minute row and a row ending December 1 against the November person-hour pool. Each row receives a dimension-mismatch diagnostic. The read is input-rejected and custody retains both rows. The admitted C1 rows still contribute known subtotal [7, 7] with null headroom. Duplicate entry identities and unknown pools are additional blocking controls. Malformed amounts, including `true`, `1.0`, a negative endpoint, a reversed band or an unequal measured band, fail strict declaration validation before any report is emitted. The native allocation and CLI tests exercise those controls.
 
-Keep the C1 quantities but mark the commitment contested and its attribution withheld with null bearer. The numeric capacity finding remains within with [7,7] exposure. The burden vector separately retains protected attribution and contestation. This is not dispute resolution, accepted liability, evidence of silence-as-consent, or a demand to reveal a protected identity.
+**C7.** An unknown remaining commitment makes exposure incomplete. With two known person-hours, its known subtotal is [2, 2]. With nine known hours, [9, 9] already exceeds capacity 8 despite the unknown remainder. Both outcomes have null headroom. Adding an unknown proposal to the original C1 declaration instead leaves exposure and headroom complete at [7, 7] and [1, 1] and marks only proposals incomplete.
 
-## C6–C7: adversarial and unknown input
+## Check zero capacity and empty inputs
 
-Repeating an entry identity, assigning person-minutes to the person-hour pool, referencing an unknown pool, or moving an entry to another exact period produces blocking semantic intake, retained rows, and incomplete arithmetic. Supplying true, 1.0, a negative value, reversed interval, or measured unequal interval rejects the declaration before any numeric success report. There is no calculation over only surviving malformed cost rows.
+At zero capacity, [0, 0] is within with [0, 0] headroom. [0, 1] is uncertain with [−1, 0] headroom. [1, 1] is exceeded with [−1, −1] headroom. A pool with zero exposure rows reports no entries and null headroom. A declaration with no pools and no entries reports no allocation. The common envelope carries the read state, capacity vector and completeness fields.
 
-Replacing the remaining commitment quantity by null retains the row and its sources; only measured use 2 is known. The known subtotal [2,2] is partial and cannot support within-limit output. If valid known use were 9 instead, capacity 8 is already exceeded even with further unknown commitments. A null proposal instead leaves exposure complete and changes only proposal completeness. Proposal-only pools report no exposure entries, not success.
+![C1 exposure vector for eight person-hours of November capacity, seven hours of complete exposure, and one hour of signed headroom. Separate labels identify the capacity state and proposal completeness.](../../output/figures/copper-exposure.png){#fig:copper-exposure}
 
-## Zero and no allocation
-
-At capacity zero, a measured [0,0] exposure is within, estimated [0,1] is uncertain, and measured [1,1] is exceeded. With no exposure rows the state is no-entries. With no pools and no entries the native read state is no-allocation. The common envelope includes read state and completeness alongside vectors, so empty and rejected declarations do not become indistinguishable empty arrays.
-
-![Native exposure vector from the explicit synthetic snapshot. Known subtotals, capacity, state, headroom, and proposal completeness are labeled in text, not color alone.](../../output/figures/copper-exposure.png){#fig:copper-exposure}
-
-The title-page cover is symbolic: outlined compartments evoke separate pools but encode no measured amount or successful allocation. Both plates have accessible descriptions in figure registry 2.0. Real librsvg generation records actual SVG/output hashes and renderer/environment provenance; none is fabricated by manuscript source. The renderer's fonts and libraries constrain raster byte reproducibility.
+The cover follows C1 from pool declaration through included rows to the capacity evidence. The exposure figure shows the exact review date, full pool vector, and completeness labels. A partial reading uses a known-subtotal label and displays null headroom. The builder gets these values from the same native evaluator as the tests. The figure registry and raster sidecars identify the report and renderer used to make the images.

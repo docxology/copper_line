@@ -1,11 +1,11 @@
 paper:
-  title: "The Copper Line: Finite Resources, Explicit Bounds, and Visible Burdens"
-  subtitle: "A native snapshot instrument — proposed source version 0.2.0"
+  title: "Reading Declared Resource Use and Commitments with Copper Line"
+  subtitle: "A finite-resource snapshot reader, source version 0.3.0"
   cover:
     image: "../../output/figures/copper-line-cover.png"
-    alt: "Copper Line symbolic cover: two separate resource pools, each retaining its own unit and accounting period; recorded use plus remaining commitments, with proposals separate. Not measured outcomes."
-  version: "0.2.0"
-  date: "2026-11-09"
+    alt: "Worked synthetic snapshot. Declare eight November person-hours, add two hours used and five remaining, then read exposure seven and signed headroom one person-hour. Proposals have separate fields."
+  version: "0.3.0"
+  date: "2026-12-10"
 authors:
   - name: "Daniel Ari Friedman"
     orcid: "0000-0001-6232-9096"
@@ -26,6 +26,6 @@ render:
     epub: true
 metadata:
   license: "CC-BY-4.0 (prose); Apache-2.0 (code)"
-  status: "PRIVATE source edition; native qualification, hosted CI, rendered artifacts, and GitHub Release have separate receipts. The 0.1.0 private release had no DOI deposit; no new deposit or disclosure authority."
+  status: "Source edition. The synthetic cases test the arithmetic contract. Source releases, publication metadata, and qualification evidence have separate receipts."
   geometry: "left=0.33in,right=0.33in,top=0.55in,bottom=0.55in"
   language: "en-US"

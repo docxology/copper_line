@@ -1,4 +1,4 @@
-# Method: a bounded declaration
+# Submit a dimensioned snapshot
 
 ## Records and dimensions
 
@@ -21,3 +21,7 @@ An entry's bearer is an attribution surface, not a second charge. Attributed ent
 ## Review dates and revision limits
 
 The caller must supply an exact review date to `read_allocation(declaration, as_of=...)`. No ambient clock is read. This date identifies the reading; it does not filter, prorate, or convert a declared accounting period, even if that period lies before or after review. Revisions are new snapshots. Copper can preserve a snapshot in an archive, but cannot prove that a caller's next snapshot retained every previously used quantity or avoided double-counting. Conservation and completeness across caller-authored revisions remain input obligations, not verified invariants.
+
+## Run a reading and retain its outputs
+
+The standard-library Python package accepts strict JSON through `copper-line report INPUT --as-of YYYY-MM-DD` or a typed declaration through `read_allocation`. The report contains the declaration, diagnostics, capacity findings, burdens, review date, and contract identity. `archive` embeds the supported declaration and complete report, and `replay` reconstructs the report inside its producing contract. `envelope` retains the complete native status vector and a digest of the canonical native report. The CLI writes canonical UTF-8 JSON followed by one newline.

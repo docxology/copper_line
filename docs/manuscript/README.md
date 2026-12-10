@@ -1,8 +1,8 @@
 # Native manuscript sources
 
-The Copper Line: Finite Resources, Explicit Bounds, and Visible Burdens. Daniel Ari Friedman, Active Inference Institute, ORCID 0000-0001-6232-9096. Source version 0.2.0, November 9, 2026. Authored prose CC-BY-4.0; code Apache-2.0.
+*Reading Declared Resource Use and Commitments with Copper Line*. Daniel Ari Friedman, Active Inference Institute, ORCID 0000-0001-6232-9096. Source version 0.3.0, December 10, 2026. Authored prose CC-BY-4.0. Code Apache-2.0.
 
-The manuscript consists of `preamble.md` and numbered sections `00_abstract.md` through `06_conclusion.md`, then `99_references.md`, with `references.bib`. `config.yaml` follows the existing native manuscript configuration pattern and enables PDF/HTML/EPUB in en-US. The earlier 0.1.0 private GitHub Release is not a DOI deposit or evidence for this edition. The manuscript presents specification and synthetic examples, not an empirical validation study; native tool qualification has separate source-bound receipts.
+The manuscript consists of `preamble.md` and numbered sections `00_abstract.md` through `06_conclusion.md`, then `99_references.md`, with `references.bib`. `config.yaml` enables PDF, HTML, and EPUB in en-US. The [release history](../../CHANGELOG.md#github-release-history) records the private 0.1.0 and 0.2.0 source releases. The manuscript presents the specification and synthetic controls. Exact-source native qualification and Template builds have separate receipts.
 
 ## Prepare figures
 
@@ -12,7 +12,7 @@ Install the native package in the project environment with `python -m pip instal
 python -m copper_line.figures examples/finite-time.json --as-of 2026-11-08 --output output/figures
 ```
 
-The builder writes `copper-line-cover.svg/.png`, `copper-exposure.svg/.png`, real PNG provenance sidecars, and `figure_registry.json` schema 2.0. The report-value plate consumes the sole native evaluator. The cover is explicitly symbolic. Figure labels are `fig:copper-cover` and `fig:copper-exposure`; accessible descriptions travel in the figure registry. The configured cover image is `../../output/figures/copper-line-cover.png` relative to this directory.
+The builder writes `copper-line-cover.svg/.png`, `copper-exposure.svg/.png`, real PNG provenance sidecars, and `figure_registry.json` schema 2.0. Both plates consume the native report for `examples/finite-time.json`. The graphical abstract follows the first pool through input, arithmetic, and output. The report plate presents every pool's capacity finding, with labels for known subtotals and completeness. Figure labels are `fig:copper-cover` and `fig:copper-exposure`. The registry records descriptions, and `config.yaml` supplies the C1 cover's alternative text. The configured cover image is `../../output/figures/copper-line-cover.png` relative to this directory.
 
 ## Render and validate locally
 
