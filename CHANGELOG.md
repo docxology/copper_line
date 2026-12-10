@@ -6,6 +6,8 @@ Qualify wheel and source-distribution consumers in separate dependency-free envi
 
 The manuscript cases execute the original synthetic snapshot and targeted changes using the native evaluator. A worked graphical abstract shows how the declared pool and matching rows produce the reported exposure, and the report plate explicitly distinguishes a known subtotal from complete bounds.
 
+The [December 10, 2026 working paper](https://doi.org/10.5281/zenodo.25069691) has its own edition DOI. See the [v0.3.0 GitHub release](https://github.com/docxology/copper_line/releases/tag/v0.3.0) for the software tag, assets, qualification, and release timestamp.
+
 ## 0.2.0 — GitHub release 2026-11-11
 
 Parse and encode exact large JSON integers with local decimal chunks across native report, archive, replay, envelope, and figure paths, without changing the interpreter's conversion setting, substituting strings, or narrowing the integer domain. Ordinary canonical encodings and arithmetic semantics remain unchanged.

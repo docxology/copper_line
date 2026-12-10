@@ -8,6 +8,8 @@ Ostrom's Nobel lecture discusses locally specific institutions, resource boundar
 
 Copper is deliberately narrower than a financial ledger, transaction system, or generic policy platform. It reads explicitly remaining commitments rather than deriving balances from a history of payments and cancellations. A reference called “authorized” remains a caller assertion. A protected bearer remains protected. A disputed charge is not erased by dispute, and a favorable subtotal does not settle it.
 
+This is the December 10, 2026 working paper ([version 0.3.0](https://doi.org/10.5281/zenodo.25069691)).
+
 ## Adjacent methods and scope choices
 
 Moore's interval arithmetic defines addition over bounded intervals [@moore1966]. Copper uses the same endpoint calculation for each admissible finite amount. Its additional semantics come from the resource keys, the exposure/proposal partition, and the completeness flag. For a partially known pool, the finite sum of known upper endpoints describes only the quantified rows. The specification's lower-bound exceedance follows from the nonnegativity of the other entries.

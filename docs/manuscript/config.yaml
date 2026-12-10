@@ -12,6 +12,11 @@ authors:
     email: "daniel@activeinference.institute"
     affiliation: "Active Inference Institute"
     corresponding: true
+publication:
+  doi: "10.5281/zenodo.25069690"
+  version_doi: "10.5281/zenodo.25069691"
+  version_record: "https://zenodo.org/records/25069691"
+  github_repository: "docxology/copper_line"
 keywords:
   - "finite resources"
   - "interval arithmetic"
@@ -25,7 +30,7 @@ render:
     docx: false
     epub: true
 metadata:
-  license: "CC-BY-4.0 (prose); Apache-2.0 (code)"
-  status: "Source edition. The synthetic cases test the arithmetic contract. Source releases, publication metadata, and qualification evidence have separate receipts."
+  license: "CC-BY-4.0 (prose and original figures), Apache-2.0 (code)"
+  status: "Working paper. The synthetic cases test the arithmetic contract. The software release and its qualification evidence have separate records."
   geometry: "left=0.33in,right=0.33in,top=0.55in,bottom=0.55in"
   language: "en-US"

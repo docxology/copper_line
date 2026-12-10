@@ -6,7 +6,10 @@ Project maintainers and reviewers can use Copper to see which finite resources a
 
 Copper reads one explicitly dated allocation snapshot. It adds nonnegative integer intervals for recorded use and **remaining** commitments within each exact resource pool. It preserves proposals, unknown quantities, entry-level attribution, protected attribution, and contestation. It never sums incomparable resources or turns a budget into a fairness, authority, consent, or permission verdict.
 
-The [release history](CHANGELOG.md#github-release-history) records the private 0.2.0 and 0.1.0 GitHub source releases and their asset counts. This source edition's build and disclosure evidence belongs to its own release packet.
+The December 10, 2026 working paper is version 0.3.0. Its version DOI identifies the manuscript edition. The GitHub release identifies the tagged software and its qualification evidence.
+[Working paper 0.3.0](https://doi.org/10.5281/zenodo.25069691) · [Software v0.3.0](https://github.com/docxology/copper_line/releases/tag/v0.3.0)
+
+The [release history](CHANGELOG.md#github-release-history) records the private 0.2.0 and 0.1.0 GitHub source releases and their asset counts.
 
 ## Install and read independently
 

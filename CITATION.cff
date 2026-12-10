@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Cite the Copper Line software by source version and cite the manuscript edition by its verified publication record when available. The GitHub release history documents private source versions 0.1.0 and 0.2.0."
+message: "Use the preferred citation for the working paper. Cite the software by its repository and exact tag or commit."
 title: "Reading Declared Resource Use and Commitments with Copper Line"
 type: software
 version: 0.3.0
@@ -15,6 +15,21 @@ repository-code: "https://github.com/docxology/copper_line"
 identifiers:
   - type: url
     value: "https://github.com/docxology/copper_line"
+preferred-citation:
+  type: report
+  title: "Reading Declared Resource Use and Commitments with Copper Line"
+  authors:
+    - family-names: Friedman
+      given-names: Daniel Ari
+      orcid: "https://orcid.org/0000-0001-6232-9096"
+      affiliation: "Active Inference Institute"
+  doi: "10.5281/zenodo.25069691"
+  version: "0.3.0"
+  date-released: "2026-12-10"
+  identifiers:
+    - type: doi
+      value: "10.5281/zenodo.25069690"
+      description: "Publication family"
 keywords:
   - resource allocation
   - interval arithmetic
