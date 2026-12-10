@@ -1,10 +1,14 @@
 # Changelog
 
-## Unreleased
+## 0.3.0
 
 Qualify wheel and source-distribution consumers in separate dependency-free environments on Python 3.10–3.15. The standard-library probe checks installed-package custody, version consistency, declared finite-time arithmetic, both CLI entry paths, exact archive replay, and complete-report envelope identity outside the checkout.
 
-## 0.2.0 — 2026-11-09
+The manuscript cases execute the original synthetic snapshot and targeted changes using the native evaluator. A worked graphical abstract shows how the declared pool and matching rows produce the reported exposure, and the report plate explicitly distinguishes a known subtotal from complete bounds.
+
+The [December 10, 2026 working paper](https://doi.org/10.5281/zenodo.25069691) has its own edition DOI. See the [v0.3.0 GitHub release](https://github.com/docxology/copper_line/releases/tag/v0.3.0) for the software tag, assets, qualification, and release timestamp.
+
+## 0.2.0 — GitHub release 2026-11-11
 
 Parse and encode exact large JSON integers with local decimal chunks across native report, archive, replay, envelope, and figure paths, without changing the interpreter's conversion setting, substituting strings, or narrowing the integer domain. Ordinary canonical encodings and arithmetic semantics remain unchanged.
 
@@ -14,7 +18,7 @@ Invalidate only builder-owned PNGs, raster sidecars, and the current figure regi
 
 Native schemas and policy identifiers are unchanged. New figure bytes and current artifact generations do not relabel historical evidence or assert a new deposit.
 
-## 0.1.0 — 2026-11-08
+## 0.1.0 — GitHub release 2026-11-09
 
 Initial native source edition: frozen dimensioned resource declarations; strict non-coercing JSON intake; per-pool interval accounting of use plus explicitly remaining commitments; independent proposals; conservative unknown/duplicate/unit/period handling; entry-level attribution and contestation without consent or permission inference.
 
@@ -26,4 +30,11 @@ The manuscript declares source-owned alternative text for its symbolic cover, so
 
 The synthetic finite-time input has been exercised through the native CLI report, archive, replay, and envelope paths: exposure [7,7], headroom [1,1], exact report/replay bytes, and complete-report SHA-256 envelope binding. These are reproducible calculations over synthetic declarations, not empirical allocation evidence.
 
-This entry describes the native implementation and verification boundary, not a prior release, deposited publication, DOI, empirical demand study, hosted CI result, or remote publication receipt. Manuscript rendering and any versioned GitHub Release require separate custody.
+## GitHub release history
+
+| Source version | Publication (UTC) | Tagged commit | GitHub visibility at publication | Uploaded assets |
+| --- | --- | --- | --- | ---: |
+| [0.2.0](https://github.com/docxology/copper_line/releases/tag/v0.2.0) | 2026-11-11 03:26:23 | `4a3fc9766e02b8277b720f0b0acc9bbf74684660` | Private | 0 |
+| [0.1.0](https://github.com/docxology/copper_line/releases/tag/v0.1.0) | 2026-11-09 03:12:24 | `143e91fd99220fef1652782dcc8d7d9405c15b58` | Private | 0 |
+
+Both releases were ordinary releases. GitHub's generated source downloads belong to their respective tags. A release entry documents source history and has its own citation identity; any manuscript archive requires a verified record.

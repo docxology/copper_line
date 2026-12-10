@@ -10,7 +10,7 @@ Run from the repository root after `python -m pip install .`:
 copper-line report examples/finite-time.json --as-of 2026-11-08 --output report.json
 copper-line archive examples/finite-time.json --as-of 2026-11-08 --output archive.json
 copper-line replay archive.json --output replayed-report.json
-copper-line envelope examples/finite-time.json --as-of 2026-11-08 --source-ref synthetic:reviewed-example --output envelope.json
+copper-line envelope examples/finite-time.json --as-of 2026-11-08 --output envelope.json
 ```
 
 Every command also works through `python -m copper_line`. Output is canonical UTF-8 JSON followed by one newline. Omit `--output` to write to stdout. No directories are implicitly created for report output. Source-reference values are stored, never fetched. An omitted source reference is permitted for disclosure-reviewed synthetic export, not approval to publish a real private reading.
@@ -27,15 +27,17 @@ copper-line-figures examples/finite-time.json --as-of 2026-11-08 --output output
 
 Install real librsvg first. `COPPER_LINE_RSVG_CONVERT` may name the executable. The builder records its actual version, executable hash, platform, locale/fontconfig environment, native report digest, registry digest, SVG hash, and PNG hash. External library/font inventories are not fully captured; portable PNG byte identity is not claimed. `--svg-only` deliberately does not invent PNGs or provenance. Rebuilding removes only the builder's previous fixed-name PNGs, raster sidecars, and registry before replacement; a failed raster rebuild leaves no old raster publication claim. Unrelated files survive, and the registry is written last. All figure basenames begin `copper-`.
 
-The exposure plate wraps complete identities, units, and decimal quantities at a fixed readable font size, growing vertically instead of truncating text or shrinking fonts. Pool state, exposure completeness, and proposal completeness occupy separate labeled lines, with each pool's inclusive accounting period shown explicitly. Accessible descriptions retain the full unwrapped values. SVG-only generation is not sufficient for the maintained manuscript's fixed PNG paths: run a successful real raster build before rendering.
+The cover follows the first pool as a worked example of the declaration, arithmetic, and output. The exposure plate wraps full identities, units, and decimal quantities at a fixed font size and grows vertically. Pool state, exposure completeness, and proposal completeness occupy separate labeled lines, with each pool's inclusive accounting period shown explicitly. Accessible descriptions retain the full unwrapped values. Run a successful real raster build to populate the manuscript's PNG paths.
 
 The [manuscript runbook](manuscript/README.md#render-and-validate-locally) gives the pinned template commands for PDF, HTML, and EPUB after the native figures are built.
 
 ## Development and CI
 
-The genuine `uv.lock` records the development dependency resolution; runtime dependencies remain empty. For a new development environment, use `uv sync --locked --extra dev --python 3.14`, then run the gates through `.venv/bin/python`. The Python requirement remains ≥3.10; selecting 3.14 for local qualification does not raise the consumer floor.
+`uv.lock` records the development dependency resolution. Run `uv sync --locked --extra dev --python 3.15.2` for the release qualification environment, then run the gates through `uv run --no-sync` or `.venv/bin/python`. The declared consumer floor is Python 3.10. For compatibility checks, use a separate environment per supported Python minor version.
 
 The full native suite uses pytest, including standard-library `unittest` cases and CLI capture tests. Run `python -m pytest` for branch-inclusive coverage enforcement. Build with `python -m build`; install the wheel and source distribution into separate environments and exercise consumer behavior. CI declares each supported interpreter. Real librsvg tests run when the renderer is installed; the separate renderer job always rasterizes both plates. There is no automatic release, upload, DOI reservation, or deposit workflow.
+
+Run `uv run --no-sync pytest --no-cov tests/test_worked_cases.py` to execute the manuscript cases alone. The focused command disables the suite-wide coverage floor. Run the full suite for the coverage gate.
 
 CI also installs the wheel and source distribution without dependencies into separate clean environments. Run each environment's Python with `-I scripts/check_distribution.py examples/finite-time.json` to verify installed-package custody, version agreement, the native API and both CLI entry paths, exact archive replay, and complete-report envelope binding from a temporary working directory. The probe uses only the standard library and the installed package; development extras and the checkout cannot satisfy imports.
 

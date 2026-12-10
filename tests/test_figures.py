@@ -13,6 +13,7 @@ from copper_line import (
     AllocationDeclaration,
     declaration_to_data,
     canonical_json,
+    load_declaration,
     read_allocation,
     report_to_data,
     strict_json_loads,
@@ -22,6 +23,50 @@ from test_allocation import DAY, declaration, entry, pool
 
 
 class FigureTests(unittest.TestCase):
+    def test_worked_cover_uses_fixture_amounts_and_labels_partial_exposure(self):
+        path = Path(__file__).resolve().parents[1] / "examples" / "finite-time.json"
+        original = load_declaration(path.read_bytes())
+        use, remaining = original.entries
+        variants = (
+            (
+                original,
+                "Recorded use: [2, 2]",
+                "Remaining: [5, 5]",
+                "Exposure [7, 7]",
+                "Headroom [1, 1]",
+            ),
+            (
+                replace(original, entries=(use, replace(remaining, quantity=None))),
+                "Recorded use: [2, 2]",
+                "Remaining: unknown",
+                "Known subtotal [2, 2]",
+                "Headroom unavailable",
+            ),
+        )
+        namespace = {"svg": "http://www.w3.org/2000/svg"}
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory)
+            for submitted, *expected in variants:
+                with self.subTest(expected=expected):
+                    registry = build_all(output, declaration=submitted, as_of=DAY, rasterize=False)
+                    document = ElementTree.fromstring(
+                        (output / "copper-line-cover.svg").read_bytes()
+                    )
+                    labels = [text.text for text in document.findall(".//svg:text", namespace)]
+                    self.assertIn("01  Declare", labels)
+                    self.assertIn("02  Add within the pool", labels)
+                    self.assertIn("03  Read the evidence", labels)
+                    for value in expected:
+                        self.assertIn(value, labels)
+                        self.assertIn(value, registry["cover"]["alt_text"])
+                    exposure = next(
+                        entry
+                        for entry in registry["figures"]
+                        if entry["figure_id"] == "copper-exposure"
+                    )
+                    self.assertIn("Capacity: 8", exposure["alt_text"])
+                    self.assertIn("Unit: person-hour", exposure["alt_text"])
+
     def test_svg_output_changes_with_native_capacity_finding(self):
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory)

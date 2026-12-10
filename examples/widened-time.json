@@ -1,0 +1,55 @@
+{
+  "schema_version": "copper.allocation/1.0",
+  "subject_id": "synthetic:maintainer-november",
+  "pools": [
+    {
+      "pool_id": "maintainer-november",
+      "resource": "maintainer time",
+      "unit": "person-hour",
+      "period_start": "2026-11-01",
+      "period_end": "2026-11-30",
+      "capacity": 8,
+      "source_ref": "synthetic:declared-capacity"
+    }
+  ],
+  "entries": [
+    {
+      "entry_id": "spent",
+      "pool_id": "maintainer-november",
+      "unit": "person-hour",
+      "period_start": "2026-11-01",
+      "period_end": "2026-11-30",
+      "kind": "COPPER_RECORDED_USE",
+      "quantity": {
+        "lower": 2,
+        "upper": 2,
+        "basis": "COPPER_MEASURED"
+      },
+      "bearer_ref": "synthetic:maintainer-role",
+      "attribution": "COPPER_ATTRIBUTED",
+      "contested": false,
+      "source_ref": "synthetic:use-note",
+      "commitment_ref": null,
+      "authorization_ref": null
+    },
+    {
+      "entry_id": "remaining",
+      "pool_id": "maintainer-november",
+      "unit": "person-hour",
+      "period_start": "2026-11-01",
+      "period_end": "2026-11-30",
+      "kind": "COPPER_OUTSTANDING_COMMITMENT",
+      "quantity": {
+        "lower": 5,
+        "upper": 7,
+        "basis": "COPPER_ESTIMATED"
+      },
+      "bearer_ref": "synthetic:maintainer-role",
+      "attribution": "COPPER_ATTRIBUTED",
+      "contested": false,
+      "source_ref": "synthetic:remaining-note",
+      "commitment_ref": "synthetic:commitment-1",
+      "authorization_ref": null
+    }
+  ]
+}

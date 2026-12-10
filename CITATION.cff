@@ -1,10 +1,9 @@
 cff-version: 1.2.0
-message: "Cite PRIVATE proposed source version 0.2.0 by authorized repository access and version. Version 0.1.0 had a private GitHub Release, not a DOI deposit. This candidate declares no DOI or deposit authority."
-title: "The Copper Line: Finite Resources, Explicit Bounds, and Visible Burdens"
+message: "Use the preferred citation for the working paper. Cite the software by its repository and exact tag or commit."
+title: "Reading Declared Resource Use and Commitments with Copper Line"
 type: software
-version: 0.2.0
-date-released: '2026-11-09'
-abstract: "A standard-library-only instrument for dimensioned finite-resource snapshot arithmetic, separate proposals, and entry-level burden declarations."
+version: 0.3.0
+abstract: "Copper Line helps project maintainers and reviewers read a dated allocation declaration. It reports per-pool exposure and signed headroom where the supplied bounds permit it, and records proposals, unknown amounts, and entry-level attribution separately."
 authors:
   - family-names: Friedman
     given-names: Daniel Ari
@@ -16,6 +15,21 @@ repository-code: "https://github.com/docxology/copper_line"
 identifiers:
   - type: url
     value: "https://github.com/docxology/copper_line"
+preferred-citation:
+  type: report
+  title: "Reading Declared Resource Use and Commitments with Copper Line"
+  authors:
+    - family-names: Friedman
+      given-names: Daniel Ari
+      orcid: "https://orcid.org/0000-0001-6232-9096"
+      affiliation: "Active Inference Institute"
+  doi: "10.5281/zenodo.25069691"
+  version: "0.3.0"
+  date-released: "2026-12-10"
+  identifiers:
+    - type: doi
+      value: "10.5281/zenodo.25069690"
+      description: "Publication family"
 keywords:
   - resource allocation
   - interval arithmetic

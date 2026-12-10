@@ -17,6 +17,7 @@ import subprocess
 import unicodedata
 from .codec import canonical_json, content_digest, exact_date, load_declaration
 from .evaluator import read_allocation
+from .model import CopperEntryKind
 from .registry import __version__, registry_digest
 from .report import report_to_data
 
@@ -24,14 +25,14 @@ COVER_ID = "copper-line-cover"
 WRAP_COLUMNS = 64
 
 
-def _wrapped_lines(value: str) -> list[str]:
+def _wrapped_lines(value: str, columns_per_line: int = WRAP_COLUMNS) -> list[str]:
     """Retain every character; reserve two columns for wide Unicode glyphs."""
     chunks: list[str] = []
     start = 0
     columns = 0
     for index, character in enumerate(value):
         width = 2 if unicodedata.east_asian_width(character) in ("W", "F") else 1
-        if columns + width > WRAP_COLUMNS:
+        if columns + width > columns_per_line:
             chunks.append(value[start:index])
             start = index
             columns = 0
@@ -44,8 +45,8 @@ def _xml_text(value: str) -> str:
     return escape(value).replace("\r", "&#13;")
 
 
-def _svg(title: str, description: str, lines: list[str]) -> str:
-    for value in chain((title, description), lines):
+def _validate_svg_text(values) -> None:
+    for value in values:
         for character in value:
             point = ord(character)
             if (
@@ -56,6 +57,10 @@ def _svg(title: str, description: str, lines: list[str]) -> str:
             ):
                 continue
             raise ValueError("SVG export requires XML 1.0-compatible text")
+
+
+def _svg(title: str, description: str, lines: list[str]) -> str:
+    _validate_svg_text(chain((title, description), lines))
     wrapped = [_wrapped_lines(line) for line in lines]
     height = max(360, 150 + 30 * sum(map(len, wrapped)))
     body: list[str] = []
@@ -74,10 +79,106 @@ def _svg(title: str, description: str, lines: list[str]) -> str:
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="{height}" viewBox="0 0 1200 {height}" role="img" aria-labelledby="title description">'
         f'<title id="title">{_xml_text(title)}</title><desc id="description">{_xml_text(accessible)}</desc>'
-        f'<rect width="1200" height="{height}" fill="#fffaf5"/>'
-        f'<rect x="18" y="18" width="1164" height="{height - 36}" fill="none" stroke="#452c20" stroke-width="3"/>'
-        f'<g fill="#302018" font-family="monospace"><text x="48" y="76" font-size="32">{_xml_text(title)}</text>{"".join(body)}</g></svg>\n'
+        f'<rect width="1200" height="{height}" fill="#fcf8f3"/>'
+        f'<rect x="18" y="18" width="1164" height="{height - 36}" fill="none" stroke="#44291d" stroke-width="3"/>'
+        '<path d="M48 104H1152" stroke="#965534" stroke-width="3"/>'
+        f'<g fill="#2d201c" font-family="DejaVu Sans Mono, monospace"><text x="48" y="76" font-family="DejaVu Sans, sans-serif" font-size="32" font-weight="bold">{_xml_text(title)}</text>{"".join(body)}</g></svg>\n'
     )
+
+
+def _cover_svg(native) -> tuple[str, str]:
+    title = "Copper Line | From declaration to resource bounds"
+    subtitle = f"Worked snapshot · review {native['as_of']} · Copper {__version__}"
+    caption = (
+        "A three-step worked snapshot. First declare a pool, its unit, period, and capacity. "
+        "Then sum matching recorded use and remaining commitments and keep proposals separate. "
+        "Finally read the reported state, exposure and signed headroom. The cover shows the first "
+        "pool. The exposure figure supplies the complete pool vector."
+    )
+    input_lines = ["No pool declared."]
+    output_lines = [native["read_state"]]
+    if native["pools"]:
+        first = native["pools"][0]
+        input_lines = [
+            f"Pool: {first['pool_id']}",
+            f"Unit: {first['unit']}",
+            first["period_start"] + " to " + first["period_end"],
+            f"Capacity: {canonical_json(first['capacity'])}",
+        ]
+        prefix = "Exposure" if first["complete"] else "Known subtotal"
+        headroom = first["headroom_lower"], first["headroom_upper"]
+        output_lines.extend(
+            [
+                first["state"].removeprefix("COPPER_").replace("_", " ").capitalize(),
+                f"{prefix} {_interval(first['known_exposure_lower'], first['known_exposure_upper'])}",
+                "Headroom unavailable"
+                if headroom[0] is None
+                else f"Headroom {_interval(*headroom)}",
+            ]
+        )
+        included = set(first["exposure_entry_ids"])
+        entries = [row for row in native["burdens"] if row["entry_id"] in included]
+    else:
+        entries = []
+
+    arithmetic = []
+    for label, kind in (
+        ("Recorded use", CopperEntryKind.COPPER_RECORDED_USE),
+        ("Remaining", CopperEntryKind.COPPER_OUTSTANDING_COMMITMENT),
+    ):
+        rows = [row for row in entries if row["kind"] == kind.value]
+        if len(rows) == 1:
+            quantity = rows[0]["quantity"]
+            value = (
+                "unknown" if quantity is None else _interval(quantity["lower"], quantity["upper"])
+            )
+        else:
+            value = f"{len(rows)} included rows"
+        arithmetic.append(f"{label}: {value}")
+    arithmetic.append("Proposals: separate fields")
+    headings = ("01  Declare", "02  Add within the pool", "03  Read the evidence")
+    columns = (input_lines, arithmetic, output_lines)
+    _validate_svg_text(chain((title, subtitle, caption), *columns))
+    wrapped = [[chunk for line in lines for chunk in _wrapped_lines(line, 27)] for lines in columns]
+    panel_height = 84 + 31 * max(map(len, wrapped))
+    height = 238 + panel_height
+    panels = []
+    for index, (heading, rows) in enumerate(zip(headings, wrapped)):
+        x = 42 + index * 378
+        panels.append(
+            f'<rect x="{x}" y="130" width="360" height="{panel_height}" rx="12" fill="#fff" stroke="#75432c" stroke-width="2"/>'
+            f'<text x="{x + 20}" y="173" font-size="23" font-weight="bold">{heading}</text>'
+        )
+        panels.extend(
+            f'<text x="{x + 20}" y="{217 + step * 31}" font-size="19" font-family="DejaVu Sans Mono, monospace" xml:space="preserve">{_xml_text(row)}</text>'
+            for step, row in enumerate(rows)
+        )
+    footer = "The quantities come from the supplied snapshot. Capacity arithmetic does not establish fair allocation."
+    accessible = " ".join(
+        (
+            caption,
+            subtitle,
+            *(f"{h}: {' '.join(rows)}" for h, rows in zip(headings, columns)),
+            footer,
+        )
+    )
+    svg = (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="{height}" viewBox="0 0 1200 {height}" role="img" aria-labelledby="title description">'
+        f'<title id="title">{_xml_text(title)}</title><desc id="description">{_xml_text(accessible)}</desc>'
+        f'<rect width="1200" height="{height}" fill="#fcf8f3"/>'
+        '<rect width="1200" height="110" fill="#44291d"/>'
+        '<g font-family="DejaVu Sans, sans-serif" fill="#2d201c">'
+        f'<text x="42" y="52" font-size="35" font-weight="bold" fill="#fff">{_xml_text(title)}</text>'
+        f'<text x="42" y="86" font-size="21" fill="#fff">{_xml_text(subtitle)}</text>'
+        f"{''.join(panels)}"
+        f'<text x="42" y="{height - 53}" font-size="19">{_xml_text(footer)}</text>'
+        "</g></svg>\n"
+    )
+    return svg, accessible
+
+
+def _interval(lower, upper) -> str:
+    return f"[{canonical_json(lower)}, {canonical_json(upper)}]"
 
 
 def native_svgs(report) -> dict[str, tuple[str, str, str, str]]:
@@ -97,40 +198,25 @@ def native_svgs(report) -> dict[str, tuple[str, str, str, str]]:
                 f"Unit: {p['unit']}",
                 f"Accounting period (inclusive): {p['period_start']} to {p['period_end']}",
                 f"Capacity: {canonical_json(p['capacity'])}",
-                f"Known exposure [{canonical_json(p['known_exposure_lower'])}, {canonical_json(p['known_exposure_upper'])}]",
-                f"Headroom [{canonical_json(p['headroom_lower'])}, {canonical_json(p['headroom_upper'])}]",
-                f"Known proposals [{canonical_json(p['known_proposal_lower'])}, {canonical_json(p['known_proposal_upper'])}]",
+                f"Known exposure {_interval(p['known_exposure_lower'], p['known_exposure_upper'])}",
+                "Exposure bounds are complete"
+                if p["complete"]
+                else "Known subtotal only; total exposure has no reported upper bound",
+                f"Headroom {_interval(p['headroom_lower'], p['headroom_upper'])}",
+                f"Known proposals {_interval(p['known_proposal_lower'], p['known_proposal_upper'])}",
                 f"Proposals complete: {str(p['proposals_complete']).lower()}",
             ]
         )
     if not native["pools"]:
         lines.append("No declared resource pools; no within-limit claim.")
-    cover_caption = "Symbolic cover: outlined compartments represent separate resource pools, not measured amounts or a favorable result."
-    cover = _svg(
-        "The Copper Line",
-        cover_caption,
-        [
-            "Finite resources. Explicit bounds. Visible burdens.",
-            "Each pool keeps its own unit and accounting period.",
-            "Use + remaining commitments | proposals separate",
-            f"Version {__version__} — symbolic cover, not measured outcomes",
-        ],
-    )
-    compartments = (
-        '<g fill="none" stroke="#452c20" stroke-width="2">'
-        '<rect x="48" y="280" width="500" height="50"/>'
-        '<rect x="620" y="280" width="500" height="50" stroke-dasharray="8 4"/></g>'
-        '<g font-family="sans-serif" font-size="17" fill="#302018">'
-        '<text x="65" y="312">Pool A: its own unit and period</text>'
-        '<text x="637" y="312">Pool B: never netted with A</text></g>'
-    )
-    cover = cover.removesuffix("</svg>\n") + compartments + "</svg>\n"
+    exposure_alt = " ".join((caption, *lines))
+    cover, cover_caption = _cover_svg(native)
     return {
         COVER_ID: (cover, "The Copper Line", cover_caption, "fig:copper-cover"),
         "copper-exposure": (
             _svg("Copper: native exposure vector", caption, lines),
             "Native exposure vector",
-            caption,
+            exposure_alt,
             "fig:copper-exposure",
         ),
     }
@@ -190,7 +276,7 @@ def _write_figures(output_dir: Path, native, sources, *, rasterize: bool) -> dic
             "filename": svg_path.name,
             "bytes": svg_path.stat().st_size,
             "format": "deterministic SVG",
-            "source": "copper_line native report; cover explicitly symbolic",
+            "source": "copper_line native report",
             "generated_by": "copper_line.figures.build_all",
             "svg_sha256": hashlib.sha256(svg_path.read_bytes()).hexdigest(),
             "report_digest": content_digest(native),

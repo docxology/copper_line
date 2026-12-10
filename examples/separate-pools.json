@@ -1,0 +1,130 @@
+{
+  "schema_version": "copper.allocation/1.0",
+  "subject_id": "synthetic:maintainer-november",
+  "pools": [
+    {
+      "pool_id": "maintainer-november",
+      "resource": "maintainer time",
+      "unit": "person-hour",
+      "period_start": "2026-11-01",
+      "period_end": "2026-11-30",
+      "capacity": 8,
+      "source_ref": "synthetic:declared-capacity"
+    },
+    {
+      "pool_id": "cash",
+      "resource": "cash",
+      "unit": "USD-cent",
+      "period_start": "2026-11-01",
+      "period_end": "2026-11-30",
+      "capacity": 4000,
+      "source_ref": "synthetic:cash-capacity"
+    },
+    {
+      "pool_id": "maintainer-december",
+      "resource": "maintainer time",
+      "unit": "person-hour",
+      "period_start": "2026-12-01",
+      "period_end": "2026-12-31",
+      "capacity": 8,
+      "source_ref": "synthetic:december-capacity"
+    }
+  ],
+  "entries": [
+    {
+      "entry_id": "spent",
+      "pool_id": "maintainer-november",
+      "unit": "person-hour",
+      "period_start": "2026-11-01",
+      "period_end": "2026-11-30",
+      "kind": "COPPER_RECORDED_USE",
+      "quantity": {
+        "lower": 2,
+        "upper": 2,
+        "basis": "COPPER_MEASURED"
+      },
+      "bearer_ref": "synthetic:maintainer-role",
+      "attribution": "COPPER_ATTRIBUTED",
+      "contested": false,
+      "source_ref": "synthetic:use-note",
+      "commitment_ref": null,
+      "authorization_ref": null
+    },
+    {
+      "entry_id": "remaining",
+      "pool_id": "maintainer-november",
+      "unit": "person-hour",
+      "period_start": "2026-11-01",
+      "period_end": "2026-11-30",
+      "kind": "COPPER_OUTSTANDING_COMMITMENT",
+      "quantity": {
+        "lower": 5,
+        "upper": 5,
+        "basis": "COPPER_ESTIMATED"
+      },
+      "bearer_ref": "synthetic:maintainer-role",
+      "attribution": "COPPER_ATTRIBUTED",
+      "contested": false,
+      "source_ref": "synthetic:remaining-note",
+      "commitment_ref": "synthetic:commitment-1",
+      "authorization_ref": null
+    },
+    {
+      "entry_id": "cash-use",
+      "pool_id": "cash",
+      "unit": "USD-cent",
+      "period_start": "2026-11-01",
+      "period_end": "2026-11-30",
+      "kind": "COPPER_RECORDED_USE",
+      "quantity": {
+        "lower": 500,
+        "upper": 500,
+        "basis": "COPPER_MEASURED"
+      },
+      "bearer_ref": "synthetic:maintainer-role",
+      "attribution": "COPPER_ATTRIBUTED",
+      "contested": false,
+      "source_ref": "synthetic:cash-use-note",
+      "commitment_ref": null,
+      "authorization_ref": null
+    },
+    {
+      "entry_id": "cash-remaining",
+      "pool_id": "cash",
+      "unit": "USD-cent",
+      "period_start": "2026-11-01",
+      "period_end": "2026-11-30",
+      "kind": "COPPER_OUTSTANDING_COMMITMENT",
+      "quantity": {
+        "lower": 1000,
+        "upper": 1000,
+        "basis": "COPPER_MEASURED"
+      },
+      "bearer_ref": "synthetic:maintainer-role",
+      "attribution": "COPPER_ATTRIBUTED",
+      "contested": false,
+      "source_ref": "synthetic:cash-remaining-note",
+      "commitment_ref": "synthetic:cash-commitment",
+      "authorization_ref": null
+    },
+    {
+      "entry_id": "december-use",
+      "pool_id": "maintainer-december",
+      "unit": "person-hour",
+      "period_start": "2026-12-01",
+      "period_end": "2026-12-31",
+      "kind": "COPPER_RECORDED_USE",
+      "quantity": {
+        "lower": 1,
+        "upper": 1,
+        "basis": "COPPER_MEASURED"
+      },
+      "bearer_ref": "synthetic:maintainer-role",
+      "attribution": "COPPER_ATTRIBUTED",
+      "contested": false,
+      "source_ref": "synthetic:december-use-note",
+      "commitment_ref": null,
+      "authorization_ref": null
+    }
+  ]
+}
