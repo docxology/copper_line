@@ -8,7 +8,7 @@ have their own verification evidence.
 | --- | --- |
 | Operation and validation | [Standalone guide](standalone.md) |
 | Synthetic input and worked cases | [Finite-time input](../examples/finite-time.json), [calculated outputs](manuscript/04_examples.md) |
-| Callable interfaces | [Public API](api.md) |
+| Callable interfaces | [Interface index](api/README.md) |
 | Input and record boundaries | [Schemas, archives and envelope](schema.md) |
 | Interpretation limits | [Scope and nonclaims](nonclaims.md) |
 | Synthetic figures and Template editions | [Manuscript source and build](manuscript/README.md) |
