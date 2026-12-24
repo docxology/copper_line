@@ -32,6 +32,9 @@ copper-line-figures = "copper_line.figures:main"
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+copper_line = ["py.typed"]
+
 [project.optional-dependencies]
 dev = ["build>=1.2", "pytest>=8.3", "pytest-cov>=6", "ruff>=0.9", "mypy>=1.15"]
 

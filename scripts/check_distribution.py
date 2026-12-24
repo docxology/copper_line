@@ -25,6 +25,7 @@ def main():
     )
     metadata = distribution("copper-line")
     check(metadata.version == copper_line.__version__, "installed and native versions disagree")
+    check((package.parent / "py.typed").is_file(), "installed package lacks py.typed marker")
     requirements = metadata.requires or []
     check(all('; extra == "dev"' in row for row in requirements), "runtime has non-stdlib deps")
     native = copper_line.read_allocation(
