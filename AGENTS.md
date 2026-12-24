@@ -8,7 +8,7 @@ Copper reads one declared finite-resource snapshot. Keep units, pools, accountin
 - Proposals do not become commitments automatically. The caller declares remaining quantities; Copper does not verify conservation across independently authored snapshots.
 - Preserve full supported-input custody, contrary declarations, complete report identities, strict UTF-8/JSON, and the ten-field envelope. Never turn a source reference or hash into an authenticity claim.
 - Public enum member names begin `COPPER_`; the explicit Line Set binding names every root-exported enum exactly once.
-- Keep this repository private unless its owner separately authorizes disclosure. Public family examples need exact-byte synthetic disclosure review, not copied private provenance.
+- This repository is public by owner decision: its software, documentation, and disclosure-reviewed synthetic examples may be shared. Keep native reports, archives, receipts, source references, and protected declarations out of public history and releases unless the owner separately authorizes disclosure. Public family examples need exact-byte synthetic disclosure review, not copied private provenance.
 - Preserve historical source, artifacts, versions, and tags. New authored prose uses American English.
 
 After complete source changes, install the development extra and run `python -m pytest`, `python -m ruff check src tests`, `python -m ruff format --check src tests`, `python -m mypy src/copper_line`, and `python -m build`. Branch-inclusive native coverage must remain at least 90%. Exercise the real CLI, installed wheel and source distribution, native librsvg figures, archive replay, and envelope consumers; tests alone do not prove rendered publication.
