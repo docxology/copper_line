@@ -26,6 +26,6 @@ In C4, the cash pool declares 4,000 U.S. cents of capacity, 500 used and 1,000 c
 
 At zero capacity, [0, 0] is within with [0, 0] headroom. [0, 1] is uncertain with [−1, 0] headroom. [1, 1] is exceeded with [−1, −1] headroom. A pool with zero exposure rows reports no entries and null headroom. A declaration with no pools and no entries reports no allocation. The common envelope carries the read state, capacity vector and completeness fields.
 
-![C1 exposure vector for eight person-hours of November capacity, seven hours of complete exposure, and one hour of signed headroom. Separate labels identify the capacity state and proposal completeness.](../../output/figures/copper-exposure.png){#fig:copper-exposure}
+![C1 exposure vector for eight person-hours of November capacity, seven hours of complete exposure, and one hour of signed headroom. Separate labels identify the capacity state and proposal completeness.](figures/copper-exposure.svg){#fig:copper-exposure}
 
 The cover follows C1 from pool declaration through included rows to the capacity evidence. The exposure figure shows the exact review date, full pool vector, and completeness labels. A partial reading uses a known-subtotal label and displays null headroom. The builder gets these values from the same native evaluator as the tests. The figure registry and raster sidecars identify the report and renderer used to make the images.
