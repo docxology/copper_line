@@ -110,6 +110,60 @@ class FigureTests(unittest.TestCase):
                 self.assertFalse((output / "figure_registry.json").exists())
                 self.assertFalse(any(output.glob("*.svg")))
 
+    def test_display_ids_with_whitespace_and_backslashes_do_not_collide(self):
+        variants = ("pool a", "pool\na", "pool\ta", "pool  a", "pool\\ta")
+        expected = {
+            "pool a": "pool a",
+            "pool\na": "pool\\na",
+            "pool\ta": "pool\\ta",
+            "pool  a": "pool  a",
+            "pool\\ta": "pool\\\\ta",
+        }
+        namespace = {"svg": "http://www.w3.org/2000/svg"}
+
+        def rendered_svg(path):
+            document = ElementTree.fromstring(path.read_bytes())
+            labels = [
+                "".join(text.itertext()) for text in document.findall(".//svg:text", namespace)
+            ]
+            return labels, document.find("svg:desc", namespace).text
+
+        def svg_whitespace(text):
+            for token in ("\r\n", "\r", "\n", "\t"):
+                text = text.replace(token, " ")
+            return text
+
+        observed = {}
+        for identity in variants:
+            value = declaration(
+                tuple(
+                    replace(item, pool_id=identity, unit=identity) for item in declaration().entries
+                ),
+                (pool(pool_id=identity, unit=identity),),
+            )
+            with tempfile.TemporaryDirectory() as directory:
+                output = Path(directory)
+                build_all(output, declaration=value, as_of=DAY, rasterize=False)
+                exposure_labels, exposure_desc = rendered_svg(output / "copper-exposure.svg")
+                cover_labels, cover_desc = rendered_svg(output / "copper-line-cover.svg")
+                shown = expected[identity]
+                self.assertIn("Pool: " + shown, exposure_labels)
+                self.assertIn("Unit: " + shown, exposure_labels)
+                self.assertIn("Pool: " + shown, cover_labels)
+                self.assertIn("Unit: " + shown, cover_labels)
+                self.assertIn("Pool: " + shown, exposure_desc)
+                self.assertIn("Pool: " + shown, cover_desc)
+                observed[identity] = tuple(
+                    svg_whitespace(item)
+                    for item in (
+                        *exposure_labels,
+                        exposure_desc,
+                        *cover_labels,
+                        cover_desc,
+                    )
+                )
+        self.assertEqual(len(set(observed.values())), len(variants))
+
     def test_xml_metacharacters_and_supplementary_unicode_remain_renderable(self):
         identity = "time&A<capacity>café𐀀"
         value = declaration(

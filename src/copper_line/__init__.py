@@ -1,4 +1,4 @@
-"""Copper 0.1.0: finite-resource snapshot arithmetic and burden declarations."""
+"""Reading Declared Resource Use and Commitments with Copper Line, version 0.3.1."""
 
 from .model import (
     AllocationDeclaration,

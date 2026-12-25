@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.1 — 2026-12-24
+
+Harden archive loading across fields: `load_archive` now requires the archive review date to equal the report's `as_of`, the archive declaration to equal the report declaration, the report subject to equal the declaration subject, and policy metadata (`line_id`, `native_version`, `report_schema`, `evaluator_version`, `registry_version`, `registry_digest`) to equal the report metadata. Consistent historical-policy archives still load structurally; replay still requires the exact current producing policy.
+
+Escape backslashes, line breaks, tabs, and non-breaking spaces in displayed pool identities and units before SVG wrapping and XML emission so distinct declarations cannot collide after SVG whitespace handling. Accessible descriptions retain the full unwrapped display values.
+
+Align version and metadata at 0.3.1, correct the canonical title in `LICENSE-PROSE` and the package docstring, reconcile `data/binding_declaration.json` content fields with the canonical family registry while retaining its pre-admission null stage and position, record the 0.3.0 release history, and align the maintenance gate list with CI and the standalone guide. The evaluator, native registry, and wire schemas are unchanged.
+
 ## 0.3.0
 
 Qualify wheel and source-distribution consumers in separate dependency-free environments on Python 3.10–3.15. The standard-library probe checks installed-package custody, version consistency, declared finite-time arithmetic, both CLI entry paths, exact archive replay, and complete-report envelope identity outside the checkout.
@@ -34,7 +42,8 @@ The synthetic finite-time input has been exercised through the native CLI report
 
 | Source version | Publication (UTC) | Tagged commit | GitHub visibility at publication | Uploaded assets |
 | --- | --- | --- | --- | ---: |
+| [0.3.0](https://github.com/docxology/copper_line/releases/tag/v0.3.0) | 2026-12-10 20:40:54 | `760d3ad3defceada85ba4e98f99a86b019ed9c3f` | Public | 11 |
 | [0.2.0](https://github.com/docxology/copper_line/releases/tag/v0.2.0) | 2026-11-11 03:26:23 | `4a3fc9766e02b8277b720f0b0acc9bbf74684660` | Private | 0 |
 | [0.1.0](https://github.com/docxology/copper_line/releases/tag/v0.1.0) | 2026-11-09 03:12:24 | `143e91fd99220fef1652782dcc8d7d9405c15b58` | Private | 0 |
 
-Both releases were ordinary releases. GitHub's generated source downloads belong to their respective tags. A release entry documents source history and has its own citation identity; any manuscript archive requires a verified record.
+All three releases were ordinary releases. GitHub's generated source downloads belong to their respective tags, while uploaded release assets belong to the release record. A release entry documents source history and has its own citation identity; any manuscript archive requires a verified record.

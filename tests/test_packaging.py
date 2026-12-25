@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 import re
 import subprocess
@@ -31,9 +32,36 @@ def test_tracked_manuscript_figures_match_native_builder():
     declaration = load_declaration((ROOT / "examples" / "finite-time.json").read_bytes())
     native = read_allocation(declaration, as_of=exact_date("2026-11-08", "as_of"))
     sources = native_svgs(native)
-    for figure_id, (svg, *_rest) in sources.items():
-        tracked = ROOT / "docs" / "manuscript" / "figures" / f"{figure_id}.svg"
-        assert tracked.read_text(encoding="utf-8") == svg
+    expected = {f"{figure_id}.svg": svg for figure_id, (svg, *_rest) in sources.items()}
+    tracked = {
+        path.name: path.read_text(encoding="utf-8")
+        for path in (ROOT / "docs" / "manuscript" / "figures").glob("*.svg")
+    }
+    assert tracked == expected
+
+
+def test_binding_declaration_matches_canonical_content_fields():
+    declaration = json.loads(
+        (ROOT / "data" / "binding_declaration.json").read_text(encoding="utf-8")
+    )
+    assert declaration == {
+        "id": "copper_line",
+        "color": "copper",
+        "package_name": "copper_line",
+        "question": (
+            "What finite resources are used or committed, who bears those quantities, "
+            "and where do declared limits or attribution remain open?"
+        ),
+        "job": "Dimensioned finite-pool exposure arithmetic with separate burden attribution",
+        "must_not_become": (
+            "A fairness score, consent substitute, spending authority, or permission "
+            "to cross a refusal"
+        ),
+        "registry_noun": "allocation requirements",
+        "verdict_noun": "pool exposure status",
+        "working_position": None,
+        "opus_stage": None,
+    }
 
 
 def test_manuscript_cover_path_resolves():

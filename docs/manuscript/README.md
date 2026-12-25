@@ -4,7 +4,7 @@
 
 The cover cites the [publication family](https://doi.org/10.5281/zenodo.25069690), following Template’s convention of deriving the concept DOI from Zenodo’s parent record ID. The [version DOI](https://doi.org/10.5281/zenodo.25069691) identifies this manuscript edition. The [v0.3.0 GitHub release](https://github.com/docxology/copper_line/releases/tag/v0.3.0) identifies the tagged software and its release date.
 
-The manuscript consists of `preamble.md` and numbered sections `00_abstract.md` through `06_conclusion.md`, then `99_references.md`, with `references.bib`. `config.yaml` enables PDF, HTML, and EPUB in en-US. The [release history](../../CHANGELOG.md#github-release-history) records the private 0.1.0 and 0.2.0 source releases. The manuscript presents the specification and synthetic controls. Exact-source native qualification and Template builds have separate receipts.
+The manuscript consists of `preamble.md` and numbered sections `00_abstract.md` through `06_conclusion.md`, then `99_references.md`, with `references.bib`. `config.yaml` enables PDF, HTML, and EPUB in en-US. The [release history](../../CHANGELOG.md#github-release-history) records the public 0.3.0 release and the earlier private 0.1.0 and 0.2.0 source releases. The manuscript presents the specification and synthetic controls. Exact-source native qualification and Template builds have separate receipts.
 
 ## Generate figures and worked reports
 

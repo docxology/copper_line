@@ -2,7 +2,8 @@ cff-version: 1.2.0
 message: "Use the preferred citation for the working paper. Cite the software by its repository and exact tag or commit."
 title: "Reading Declared Resource Use and Commitments with Copper Line"
 type: software
-version: 0.3.0
+version: 0.3.1
+date-released: 2026-12-24
 abstract: "Copper Line helps project maintainers and reviewers read a dated allocation declaration. It reports per-pool exposure and signed headroom where the supplied bounds permit it, and records proposals, unknown amounts, and entry-level attribution separately."
 authors:
   - family-names: Friedman

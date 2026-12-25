@@ -218,6 +218,28 @@ def _report_shape(value: object) -> None:
         )
 
 
+def _check_cross_field_consistency(archive: dict, policy: dict) -> None:
+    report = archive["report"]
+    declaration = archive["declaration"]
+    if archive["review_date"] != report["as_of"]:
+        raise DeclarationError("archive review date does not match report as_of")
+    if canonical_json(declaration) != canonical_json(report["declaration"]):
+        raise DeclarationError("archive declaration does not match report declaration")
+    if report["subject_id"] != declaration["subject_id"]:
+        raise DeclarationError("report subject does not match declaration subject")
+    for key in (
+        "line_id",
+        "native_version",
+        "evaluator_version",
+        "registry_version",
+        "registry_digest",
+    ):
+        if policy[key] != report[key]:
+            raise DeclarationError(f"archive policy {key} does not match report")
+    if policy["report_schema"] != report["schema_version"]:
+        raise DeclarationError("archive policy report schema does not match report")
+
+
 def load_archive(payload: str | bytes) -> dict:
     """Validate structure and content hashes, without asserting replay or truth."""
     archive = object_fields(
@@ -249,6 +271,7 @@ def load_archive(payload: str | bytes) -> dict:
     exact_date(archive["review_date"], "review_date")
     declaration_from_data(archive["declaration"])
     _report_shape(archive["report"])
+    _check_cross_field_consistency(archive, policy)
     for key in ("declaration_digest", "report_digest", "archive_digest"):
         _digest(archive[key])
     if (

@@ -23,6 +23,25 @@ from .report import report_to_data
 
 COVER_ID = "copper-line-cover"
 WRAP_COLUMNS = 64
+_DISPLAY_ESCAPES = (
+    ("\\", "\\\\"),
+    ("\r", "\\r"),
+    ("\n", "\\n"),
+    ("\t", "\\t"),
+    ("\u00a0", "\\u00a0"),
+)
+
+
+def _display_id(value: str) -> str:
+    """Reversibly escape whitespace and backslashes in displayed identities.
+
+    XML/SVG whitespace handling can collapse line breaks, tabs, and non-breaking
+    spaces into visual spaces, while literal backslash sequences can imitate
+    escapes. Ordinary spaces remain intact under ``xml:space="preserve"``.
+    """
+    for token, replacement in _DISPLAY_ESCAPES:
+        value = value.replace(token, replacement)
+    return value
 
 
 def _wrapped_lines(value: str, columns_per_line: int = WRAP_COLUMNS) -> list[str]:
@@ -100,8 +119,8 @@ def _cover_svg(native) -> tuple[str, str]:
     if native["pools"]:
         first = native["pools"][0]
         input_lines = [
-            f"Pool: {first['pool_id']}",
-            f"Unit: {first['unit']}",
+            f"Pool: {_display_id(first['pool_id'])}",
+            f"Unit: {_display_id(first['unit'])}",
             first["period_start"] + " to " + first["period_end"],
             f"Capacity: {canonical_json(first['capacity'])}",
         ]
@@ -192,10 +211,10 @@ def native_svgs(report) -> dict[str, tuple[str, str, str, str]]:
     for p in native["pools"]:
         lines.extend(
             [
-                f"Pool: {p['pool_id']}",
+                f"Pool: {_display_id(p['pool_id'])}",
                 f"State: {p['state']}",
                 f"Exposure complete: {str(p['complete']).lower()}",
-                f"Unit: {p['unit']}",
+                f"Unit: {_display_id(p['unit'])}",
                 f"Accounting period (inclusive): {p['period_start']} to {p['period_end']}",
                 f"Capacity: {canonical_json(p['capacity'])}",
                 f"Known exposure {_interval(p['known_exposure_lower'], p['known_exposure_upper'])}",

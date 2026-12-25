@@ -1,15 +1,15 @@
 # Reading Declared Resource Use and Commitments with Copper Line
 
-**Source version 0.3.0**
+**Source version 0.3.1 (2026-12-24)**
 
 Project maintainers and reviewers can use Copper to see which finite resources a snapshot records as used or committed, which limits the supplied bounds support, and what the entries say about bearers.
 
 Copper reads one explicitly dated allocation snapshot. It adds nonnegative integer intervals for recorded use and **remaining** commitments within each exact resource pool. It preserves proposals, unknown quantities, entry-level attribution, protected attribution, and contestation. It never sums incomparable resources or turns a budget into a fairness, authority, consent, or permission verdict.
 
-The December 10, 2026 working paper is version 0.3.0. Its version DOI identifies the manuscript edition. The GitHub release identifies the tagged software and its qualification evidence.
+The December 10, 2026 working paper is version 0.3.0. Its version DOI identifies the manuscript edition. The [v0.3.0 GitHub release](https://github.com/docxology/copper_line/releases/tag/v0.3.0) identifies the tagged prior software and its qualification evidence. This 0.3.1 source tree carries post-release consistency and figure-display fixes and asserts no new DOI.
 [Working paper 0.3.0](https://doi.org/10.5281/zenodo.25069691) · [Software v0.3.0](https://github.com/docxology/copper_line/releases/tag/v0.3.0)
 
-The [release history](CHANGELOG.md#github-release-history) records the private 0.2.0 and 0.1.0 GitHub source releases and their asset counts.
+The [release history](CHANGELOG.md#github-release-history) records the public 0.3.0 release with its uploaded assets and the earlier private 0.2.0 and 0.1.0 GitHub source releases.
 
 ## Install and read independently
 

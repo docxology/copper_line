@@ -253,6 +253,45 @@ class BoundaryTests(unittest.TestCase):
             with self.assertRaises(DeclarationError):
                 replay_archive(rehash(archive))
 
+    def test_archive_cross_field_consistency_and_historical_policy_loading(self):
+        original = archive_report(read(declaration()))
+
+        def policy_registry_drift(archive):
+            archive["policy"]["registry"][0]["requirement"] = "changed requirement"
+            archive["policy"]["registry_digest"] = content_digest(archive["policy"]["registry"])
+
+        def subject_drift(archive):
+            archive["declaration"]["subject_id"] = "synthetic:other"
+            archive["report"]["declaration"]["subject_id"] = "synthetic:other"
+
+        mutations = (
+            lambda a: a.update(review_date="2026-11-09"),
+            lambda a: a["declaration"]["entries"][0].update(contested=True),
+            subject_drift,
+            lambda a: a["policy"].update(line_id="iron_line"),
+            lambda a: a["policy"].update(native_version="9.0.0"),
+            lambda a: a["policy"].update(report_schema="copper.report/999"),
+            lambda a: a["policy"].update(evaluator_version="foreign/1.0"),
+            lambda a: a["policy"].update(registry_version="foreign/1.0"),
+            policy_registry_drift,
+        )
+        for mutation in mutations:
+            with self.subTest(mutation=mutation):
+                archive = copy.deepcopy(original)
+                mutation(archive)
+                with self.assertRaises(DeclarationError):
+                    load_archive(rehash(archive))
+
+        historical = copy.deepcopy(original)
+        historical["policy"]["native_version"] = "0.2.0"
+        historical["report"]["native_version"] = "0.2.0"
+        historical["policy"]["evaluator_version"] = "copper.dimensioned-exposure/0.9"
+        historical["report"]["evaluator_version"] = "copper.dimensioned-exposure/0.9"
+        payload = rehash(historical)
+        self.assertEqual(load_archive(payload)["policy"]["native_version"], "0.2.0")
+        with self.assertRaises(DeclarationError):
+            replay_archive(payload)
+
     def test_envelope_binds_complete_report_not_scalar(self):
         native = read(declaration())
         envelope = report_envelope(native)
