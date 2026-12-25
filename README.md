@@ -60,8 +60,10 @@ uv run --no-sync ruff check src tests scripts
 uv run --no-sync ruff format --check src tests scripts
 uv run --no-sync mypy src/copper_line
 uv run --no-sync pytest
-uv run --no-sync python -m build
+uv run --no-sync python -m build --no-isolation
 ```
+
+The build backend is pinned to the reviewed setuptools version recorded in `pyproject.toml` and `uv.lock`. Build from the synced development environment with `--no-isolation`; update the pin in both files together and rerun the qualification gates before release.
 
 Build native figures using real librsvg (macOS: `brew install librsvg`; Debian/Ubuntu: `apt-get install librsvg2-bin`):
 

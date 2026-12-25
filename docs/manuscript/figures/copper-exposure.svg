@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="570" viewBox="0 0 1200 570" role="img" aria-labelledby="title description"><title id="title">Copper: native exposure vector</title><desc id="description">Synthetic or caller-declared snapshot, not an observed allocation. Known subtotals and completeness are shown separately; no cross-pool total.
+Review date: 2026-11-08
+Read state: COPPER_READ
+Arithmetic complete: true
+Pool: maintainer-november
+State: COPPER_WITHIN_DECLARED_LIMIT
+Exposure complete: true
+Unit: person-hour
+Accounting period (inclusive): 2026-11-01 to 2026-11-30
+Capacity: 8
+Known exposure [7, 7]
+Exposure bounds are complete
+Headroom [1, 1]
+Known proposals [0, 0]
+Proposals complete: true</desc><rect width="1200" height="570" fill="#fcf8f3"/><rect x="18" y="18" width="1164" height="534" fill="none" stroke="#44291d" stroke-width="3"/><path d="M48 104H1152" stroke="#965534" stroke-width="3"/><g fill="#2d201c" font-family="DejaVu Sans Mono, monospace"><text x="48" y="76" font-family="DejaVu Sans, sans-serif" font-size="32" font-weight="bold">Copper: native exposure vector</text><text data-line="0" font-size="17" xml:space="preserve"><tspan x="48" y="140">Review date: 2026-11-08</tspan></text><text data-line="1" font-size="17" xml:space="preserve"><tspan x="48" y="170">Read state: COPPER_READ</tspan></text><text data-line="2" font-size="17" xml:space="preserve"><tspan x="48" y="200">Arithmetic complete: true</tspan></text><text data-line="3" font-size="17" xml:space="preserve"><tspan x="48" y="230">Pool: maintainer-november</tspan></text><text data-line="4" font-size="17" xml:space="preserve"><tspan x="48" y="260">State: COPPER_WITHIN_DECLARED_LIMIT</tspan></text><text data-line="5" font-size="17" xml:space="preserve"><tspan x="48" y="290">Exposure complete: true</tspan></text><text data-line="6" font-size="17" xml:space="preserve"><tspan x="48" y="320">Unit: person-hour</tspan></text><text data-line="7" font-size="17" xml:space="preserve"><tspan x="48" y="350">Accounting period (inclusive): 2026-11-01 to 2026-11-30</tspan></text><text data-line="8" font-size="17" xml:space="preserve"><tspan x="48" y="380">Capacity: 8</tspan></text><text data-line="9" font-size="17" xml:space="preserve"><tspan x="48" y="410">Known exposure [7, 7]</tspan></text><text data-line="10" font-size="17" xml:space="preserve"><tspan x="48" y="440">Exposure bounds are complete</tspan></text><text data-line="11" font-size="17" xml:space="preserve"><tspan x="48" y="470">Headroom [1, 1]</tspan></text><text data-line="12" font-size="17" xml:space="preserve"><tspan x="48" y="500">Known proposals [0, 0]</tspan></text><text data-line="13" font-size="17" xml:space="preserve"><tspan x="48" y="530">Proposals complete: true</tspan></text></g></svg>

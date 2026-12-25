@@ -19,7 +19,9 @@ for example in finite-time widened-time separate-pools unknown-commitment; do
 done
 ```
 
-The builder writes `copper-line-cover.svg/.png`, `copper-exposure.svg/.png`, real PNG provenance sidecars, and `figure_registry.json` schema 2.0. Both plates consume the native report for `examples/finite-time.json`. The graphical abstract follows the first pool through input, arithmetic, and output. The report plate presents every pool's capacity finding, with labels for known subtotals and completeness. Figure labels are `fig:copper-cover` and `fig:copper-exposure`. The registry records descriptions, and `config.yaml` supplies the C1 cover's alternative text. The configured cover image is `../../output/figures/copper-line-cover.png` relative to this directory. The CLI-generated reports in `output/data` supply the worked numbers to the Template evidence registry and use the same inputs as the native case tests.
+The builder writes `copper-line-cover.svg/.png`, `copper-exposure.svg/.png`, real PNG provenance sidecars, and `figure_registry.json` schema 2.0. Both plates consume the native report for `examples/finite-time.json`. The graphical abstract follows the first pool through input, arithmetic, and output. The report plate presents every pool's capacity finding, with labels for known subtotals and completeness. Figure labels are `fig:copper-cover` and `fig:copper-exposure`. The registry records descriptions, and `config.yaml` supplies the C1 cover's alternative text.
+
+The source manuscript links the disclosure-reviewed synthetic SVG plates in `docs/manuscript/figures/` so a clean checkout resolves both the cover and the exposure figure without running the builder. Those tracked SVGs are exact builder output for the synthetic fixture; no native report, registry, PNG, or provenance file is committed. Rebuilding the full-resolution PNGs in `output/figures` remains part of publication preparation. The CLI-generated reports in `output/data` supply the worked numbers to the Template evidence registry and use the same inputs as the native case tests.
 
 ## Render and validate locally
 

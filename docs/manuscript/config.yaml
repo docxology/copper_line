@@ -2,7 +2,7 @@ paper:
   title: "Reading Declared Resource Use and Commitments with Copper Line"
   subtitle: "A finite-resource snapshot reader, source version 0.3.0"
   cover:
-    image: "../../output/figures/copper-line-cover.png"
+    image: "figures/copper-line-cover.svg"
     alt: "Worked synthetic snapshot. Declare eight November person-hours, add two hours used and five remaining, then read exposure seven and signed headroom one person-hour. Proposals have separate fields."
   version: "0.3.0"
   date: "2026-12-10"
