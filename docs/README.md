@@ -12,3 +12,4 @@ have their own verification evidence.
 | Input and record boundaries | [Schemas, archives and envelope](schema.md) |
 | Interpretation limits | [Scope and nonclaims](nonclaims.md) |
 | Synthetic figures and Template editions | [Manuscript source and build](manuscript/README.md) |
+| Citation and release metadata | [CITATION.cff](../CITATION.cff), [codemeta.json](../codemeta.json), [.zenodo.json](../.zenodo.json), [CHANGELOG](../CHANGELOG.md) |

@@ -81,4 +81,4 @@ Copper owns dimensioned allocation arithmetic, not Black method coverage, Golden
 
 Daniel Ari Friedman · [ORCID 0000-0001-6232-9096](https://orcid.org/0000-0001-6232-9096) · Active Inference Institute · daniel@activeinference.institute.
 
-Code uses [Apache-2.0](LICENSE). Authored prose and original figure designs use [CC-BY-4.0](LICENSE-PROSE). Citation metadata is in [CITATION.cff](CITATION.cff).
+Code uses [Apache-2.0](LICENSE). Authored prose and original figure designs use [CC-BY-4.0](LICENSE-PROSE). Citation and release metadata are in [CITATION.cff](CITATION.cff), [codemeta.json](codemeta.json), and [.zenodo.json](.zenodo.json).

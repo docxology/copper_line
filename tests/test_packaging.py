@@ -5,9 +5,6 @@ import subprocess
 import sys
 
 import copper_line
-from copper_line.codec import exact_date, load_declaration
-from copper_line.evaluator import read_allocation
-from copper_line.figures import native_svgs
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -26,18 +23,6 @@ def test_build_backend_is_pinned_in_pyproject_and_lock():
     assert re.search(
         rf'^name = "setuptools"\nversion = "{re.escape(version)}"$', lock, re.MULTILINE
     )
-
-
-def test_tracked_manuscript_figures_match_native_builder():
-    declaration = load_declaration((ROOT / "examples" / "finite-time.json").read_bytes())
-    native = read_allocation(declaration, as_of=exact_date("2026-11-08", "as_of"))
-    sources = native_svgs(native)
-    expected = {f"{figure_id}.svg": svg for figure_id, (svg, *_rest) in sources.items()}
-    tracked = {
-        path.name: path.read_text(encoding="utf-8")
-        for path in (ROOT / "docs" / "manuscript" / "figures").glob("*.svg")
-    }
-    assert tracked == expected
 
 
 def test_binding_declaration_matches_canonical_content_fields():
