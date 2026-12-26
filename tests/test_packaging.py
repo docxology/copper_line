@@ -49,6 +49,66 @@ def test_binding_declaration_matches_canonical_content_fields():
     }
 
 
+def test_sdist_manifest_includes_root_compliance_files():
+    manifest = (ROOT / "MANIFEST.in").read_text(encoding="utf-8")
+    included = set()
+    for line in manifest.splitlines():
+        if line.startswith("include "):
+            included.update(line.split()[1:])
+    required = {
+        "README.md",
+        "LICENSE",
+        "LICENSE-PROSE",
+        "CITATION.cff",
+        "CHANGELOG.md",
+        "AGENTS.md",
+        "CONTRIBUTING.md",
+        "pyproject.toml",
+        "codemeta.json",
+        "compliance_profile.yaml",
+        "run.sh",
+        ".zenodo.json",
+    }
+    assert required <= included
+    for name in required:
+        assert (ROOT / name).is_file(), name
+
+
+def test_version_literal_is_defined_in_package_init_and_registry_reexports_it():
+    from copper_line import registry
+
+    init = (ROOT / "src" / "copper_line" / "__init__.py").read_text(encoding="utf-8")
+    match = re.search(r'^__version__ = "([^"]+)"$', init, re.MULTILINE)
+    assert match, "package __init__.py must define a literal __version__"
+    assert match.group(1) == copper_line.__version__
+    assert registry.__version__ == copper_line.__version__
+
+
+def test_manuscript_config_lists_only_maintained_sections():
+    config = (ROOT / "docs" / "manuscript" / "config.yaml").read_text(encoding="utf-8")
+    match = re.search(r"^files:\n((?:  - .*\n)+)", config, re.MULTILINE)
+    assert match
+    names = [line.strip()[2:] for line in match.group(1).splitlines()]
+    expected = [
+        "00_abstract.md",
+        "01_introduction.md",
+        "02_method.md",
+        "03_arithmetic.md",
+        "04_examples.md",
+        "05_limits.md",
+        "06_conclusion.md",
+        "99_references.md",
+    ]
+    assert names == expected
+    for name in expected:
+        assert (ROOT / "docs" / "manuscript" / name).is_file(), name
+    for stub in ("02_methods.md", "03_results.md", "04_discussion.md"):
+        assert not (ROOT / "docs" / "manuscript" / stub).exists(), stub
+    assert ("standard" + "-compliance") not in "".join(
+        (ROOT / "docs" / "manuscript" / name).read_text(encoding="utf-8") for name in expected
+    )
+
+
 def test_manuscript_cover_path_resolves():
     config = (ROOT / "docs" / "manuscript" / "config.yaml").read_text(encoding="utf-8")
     match = re.search(r'^\s+image:\s+"([^"]+)"$', config, re.MULTILINE)

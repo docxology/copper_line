@@ -17,3 +17,12 @@ codes, and the [schema reference](../schema.md) for record fields.
 The input record supplies the quantities and source references. Copper
 does not fetch those references. See the [interpretation limits](../nonclaims.md)
 before using a native result.
+
+## Generated API index
+
+[`index.md`](index.md) is generated from the public source modules under
+`src/copper_line/` by [`scripts/build_api_docs.py`](../../scripts/build_api_docs.py).
+Regenerate it with `python scripts/build_api_docs.py --write` and verify it is
+current with `python scripts/build_api_docs.py --check`; never hand-edit it.
+The narrative [API reference](../api.md) remains the place for validation
+rules, semantics, and examples.

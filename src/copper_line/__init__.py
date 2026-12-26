@@ -1,5 +1,7 @@
 """Reading Declared Resource Use and Commitments with Copper Line, version 0.3.1."""
 
+__version__ = "0.3.1"
+
 from .model import (
     AllocationDeclaration,
     BurdenFinding,
@@ -16,7 +18,7 @@ from .model import (
     ResourceEntry,
     ResourcePool,
 )
-from .registry import COPPER_RULES, CopperRule, __version__, registry_digest
+from .registry import COPPER_RULES, CopperRule, registry_digest
 from .codec import (
     DeclarationError,
     canonical_json,

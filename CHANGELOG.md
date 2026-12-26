@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 
+- Adopt the docxology public-repository documentation and verification surfaces:
+  complete documentation index, generated API reference, real repository-standard
+  check entry points, distribution manifest coverage for the root compliance
+  files, and explicit local verification recipes. This 0.3.1 source candidate
+  remains untagged and asserts no new DOI.
+- Extend archive structural validation to declaration-schema correspondence and
+  report pool period ordering, and escape all Unicode whitespace scalars in
+  displayed pool identities and units. The evaluator, native registry, and wire
+  schemas are unchanged.
+
 ## 0.3.1 — 2026-12-24
 
 Harden archive loading across fields: `load_archive` now requires the archive review date to equal the report's `as_of`, the archive declaration to equal the report declaration, the report subject to equal the declaration subject, and policy metadata (`line_id`, `native_version`, `report_schema`, `evaluator_version`, `registry_version`, `registry_digest`) to equal the report metadata. Consistent historical-policy archives still load structurally; replay still requires the exact current producing policy.

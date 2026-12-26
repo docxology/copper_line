@@ -23,25 +23,36 @@ from .report import report_to_data
 
 COVER_ID = "copper-line-cover"
 WRAP_COLUMNS = 64
-_DISPLAY_ESCAPES = (
-    ("\\", "\\\\"),
-    ("\r", "\\r"),
-    ("\n", "\\n"),
-    ("\t", "\\t"),
-    ("\u00a0", "\\u00a0"),
-)
+_ASCII_WHITESPACE_ESCAPES = {
+    "\r": "\\r",
+    "\n": "\\n",
+    "\t": "\\t",
+}
 
 
 def _display_id(value: str) -> str:
     """Reversibly escape whitespace and backslashes in displayed identities.
 
-    XML/SVG whitespace handling can collapse line breaks, tabs, and non-breaking
-    spaces into visual spaces, while literal backslash sequences can imitate
-    escapes. Ordinary spaces remain intact under ``xml:space="preserve"``.
+    XML/SVG whitespace handling can collapse or reflow whitespace scalars into
+    visual spaces, while literal backslash sequences can imitate escapes.
+    Ordinary spaces remain intact under ``xml:space="preserve"``. XML-ineligible
+    text is rejected before transformation so escapes never admit invalid XML.
     """
-    for token, replacement in _DISPLAY_ESCAPES:
-        value = value.replace(token, replacement)
-    return value
+    _validate_svg_text((value,))
+    escaped = []
+    for character in value:
+        if character == "\\":
+            escaped.append("\\\\")
+        elif character in _ASCII_WHITESPACE_ESCAPES:
+            escaped.append(_ASCII_WHITESPACE_ESCAPES[character])
+        elif character == " ":
+            escaped.append(character)
+        elif character.isspace():
+            point = ord(character)
+            escaped.append(f"\\u{point:04x}" if point <= 0xFFFF else f"\\U{point:08x}")
+        else:
+            escaped.append(character)
+    return "".join(escaped)
 
 
 def _wrapped_lines(value: str, columns_per_line: int = WRAP_COLUMNS) -> list[str]:

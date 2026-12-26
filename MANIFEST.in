@@ -1,4 +1,4 @@
-include AGENTS.md CITATION.cff CHANGELOG.md LICENSE LICENSE-PROSE README.md codemeta.json .zenodo.json uv.lock
+include AGENTS.md CITATION.cff CHANGELOG.md CONTRIBUTING.md LICENSE LICENSE-PROSE README.md compliance_profile.yaml codemeta.json pyproject.toml run.sh .zenodo.json uv.lock
 recursive-include docs *.md *.yaml *.bib *.svg
 recursive-include examples *.json
 recursive-include data *.json

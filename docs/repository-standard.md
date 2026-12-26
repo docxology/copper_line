@@ -2,10 +2,12 @@
 
 This document is the normative standard for repositories in the `docxology`
 fleet. It is aligned with `docxology/template` (the manuscript-rendering and
-research-codebase meta-repo) and demonstrated by this repository,
-`docxology/template_docxology_public`. The conformance checker in
-`src/template_docxology_public/compliance.py` and `compliance_profile.yaml`
-implement the machine-checkable subset.
+research-codebase meta-repo) and demonstrated by
+`docxology/template_docxology_public`. The conformance checker in that
+repository and `compliance_profile.yaml` implement the machine-checkable
+subset. Copper Line does not vendor the conformance checker; see the
+repository-specific conformance record below for its actual local scripts and
+entry points.
 
 Requirement words: **MUST** = required (checker failure if absent),
 **SHOULD** = recommended (checker warning if absent).
@@ -73,11 +75,16 @@ Additional rules:
 
 - No unresolved result placeholders such as `{{token}}` or `<<TOKEN>>` may
   remain in manuscript sections.
-- Rendered output belongs under `output/manuscript/` (ignored, regenerable) and
-  MUST include a deterministic `render_manifest.json` with SHA-256 digests of
-  sources, bibliography, config, and outputs.
-- `scripts/render_manuscript.py` (or an equivalent documented script) MUST
-  validate, render, and verify (`--check`) the manuscript offline.
+- Rendered output belongs under `output/` (ignored, regenerable). A repository
+  with a local manuscript renderer MUST emit a deterministic
+  `render_manifest.json` with SHA-256 digests of sources, bibliography, config,
+  and outputs; Copper Line uses the pinned `docxology/template` pipeline and
+  records its local build expectations in `docs/manuscript/README.md`.
+- A repository MUST document an offline manuscript validation, rendering, and
+  verification path. Where a local `scripts/render_manuscript.py` exists it
+  MUST validate, render, and verify (`--check`) the manuscript offline; Copper
+  Line instead validates its sources through the native tests and renders with
+  the pinned `docxology/template` stages documented in `docs/manuscript/README.md`.
 - `config.yaml` metadata is compatible with the rendering pipeline in
   `docxology/template`; repositories migrating from the template MUST keep the
   hydrated sources and figure/evidence registries consistent with what the
@@ -149,12 +156,14 @@ meta-repo. Compliance with its conventions means, at minimum:
 
 ## 10. Fleet conformance workflow
 
-Run the checker against one repository or a directory of checkouts:
+Run the canonical checker from a checkout of
+`docxology/template_docxology_public` against one repository or a directory of
+checkouts:
 
 ```bash
 python scripts/check_compliance.py --root /path/to/repo
 python scripts/check_compliance.py --root /path/to/repo --json
-python scripts/check_compliance.py --fleet /Volumes/GitVault/Username/docxology/Public
+python scripts/check_compliance.py --fleet /path/to/docxology/Public
 ```
 
 Discovery issues across the fleet use five severity labels in the title prefix:
@@ -173,7 +182,22 @@ Discovery issues across the fleet use five severity labels in the title prefix:
 - [ ] docs/README.md, docs/documentation-index.md, docs/repository-standard.md, docs/verification.md
 - [ ] docs/guides/ (≥2), docs/releases/, docs/manuscript/, docs/api/
 - [ ] docs/manuscript/config.yaml valid; sections and references present; no placeholders
-- [ ] scripts: version check, API docs check, manuscript validate/render/check, compliance check
+- [ ] Checks available via local scripts or the documented canonical pipeline: version check, API docs check, manuscript validate/render/check, compliance check
 - [ ] tests/ with real tests; .github/workflows CI runs tests and checks
 - [ ] Version consistent in pyproject, package, CITATION.cff, CHANGELOG.md
-- [ ] `python scripts/check_compliance.py --root .` passes all required checks
+- [ ] The canonical `template_docxology_public` checker, run against this repository root, passes all required checks
+
+## Repository-specific conformance record — `docxology/copper_line`
+
+This repository inherits the normative standard above and records its concrete
+implementation here:
+
+| Surface | Copper Line implementation |
+| --- | --- |
+| Package and version | `copper_line` `0.3.1` under `src/copper_line/`; Python >=3.10, standard-library-only runtime; version aligned in `pyproject.toml`, `src/copper_line/__init__.py`, `CITATION.cff`, `docs/manuscript/config.yaml`, `codemeta.json`, `.zenodo.json`, and the newest released `CHANGELOG.md` heading (`0.3.1`); no v0.3.1 tag or new DOI asserted |
+| Manuscript | `docs/manuscript/` sources `00_abstract.md` through `99_references.md` listed in order under `files` in `docs/manuscript/config.yaml`; `preamble.md` stays layout metadata; tracked builder SVG plates live under `docs/manuscript/figures/`; no unresolved placeholders; rendering uses the pinned `docxology/template` stages in `docs/manuscript/README.md` |
+| API reference | Narrative [api.md](api.md) and [api/README.md](api/README.md) plus generated [api/index.md](api/index.md) checked by `scripts/build_api_docs.py --check` |
+| Verification scripts | Local `scripts/build_api_docs.py`, `scripts/check_markdown_links.py`, `scripts/check_build_reproducibility.py`, `scripts/check_distribution.py`, and `scripts/check_typing.py`, with `run.sh` as convenience entry point; the canonical compliance checker lives in `docxology/template_docxology_public` and is not vendored here |
+| Tests and CI | Real pytest suite under `tests/` (coverage gate >=90% branch-inclusive) and SHA-pinned `.github/workflows/ci.yml` running native tests, distribution checks, API-doc freshness, and Markdown-link checks |
+| Releases and citation | Source candidate v0.3.1 (2026-12-24) has no v0.3.1 tag or new DOI; the v0.3.0 GitHub release and the December 10, 2026 working-paper edition DOI `10.5281/zenodo.25069691` remain the recorded publication; notes in `docs/releases/v0.3.1.md` |
+| License | Code Apache-2.0 (`LICENSE`); authored prose and original figure designs CC-BY-4.0 (`LICENSE-PROSE`) |
