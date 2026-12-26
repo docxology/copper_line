@@ -1,0 +1,20 @@
+{
+  "title": "Copper Line: Reading Declared Resource Use and Commitments",
+  "description": "Reader for dated allocation declarations: interval accounting of recorded use and remaining commitments, with explicit unknown, duplicate, unit, period, proposal and contestation handling. Source version 0.3.1; the working-paper edition DOI is 10.5281/zenodo.25069691.",
+  "upload_type": "software",
+  "version": "0.3.1",
+  "publication_date": "2026-12-24",
+  "license": "Apache-2.0",
+  "creators": [
+    {
+      "name": "Friedman, Daniel Ari",
+      "orcid": "0000-0001-6232-9096",
+      "affiliation": "Active Inference Institute"
+    }
+  ],
+  "keywords": ["resource allocation", "interval arithmetic", "burden attribution", "accountability"],
+  "related_identifiers": [
+    {"identifier": "10.5281/zenodo.25069690", "relation": "isVersionOf", "scheme": "doi"},
+    {"identifier": "10.5281/zenodo.25069691", "relation": "references", "scheme": "doi"}
+  ]
+}
