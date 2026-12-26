@@ -1,0 +1,51 @@
+{
+  "title": "Reading Declared Resource Use and Commitments with Copper Line",
+  "description": "<p>Copper Line helps project maintainers and reviewers read a dated allocation declaration. It reports per-pool exposure and signed headroom where the supplied bounds permit it, and records proposals, unknown amounts, and entry-level attribution separately.</p><p>Code is Apache-2.0 licensed; authored prose and original figure designs are CC-BY-4.0. See LICENSE and LICENSE-PROSE in the repository.</p>",
+  "upload_type": "publication",
+  "publication_type": "workingpaper",
+  "creators": [
+    {
+      "name": "Friedman, Daniel Ari",
+      "affiliation": "Active Inference Institute",
+      "orcid": "0000-0001-6232-9096"
+    }
+  ],
+  "license": "Apache-2.0",
+  "access_right": "open",
+  "version": "0.3.1",
+  "publication_date": "2026-12-24",
+  "keywords": [
+    "resource allocation",
+    "interval arithmetic",
+    "burden attribution",
+    "accountability"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/docxology/copper_line",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/docxology/line_set",
+      "relation": "isPartOf",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/docxology/witness_register",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.25069691",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25069690",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ],
+  "notes": "Source metadata for version 0.3.1, dated 2026-12-24; a source declaration is not a release or deposit receipt, and no DOI is claimed for 0.3.1. The December 10, 2026 working paper is version 0.3.0 and has version DOI 10.5281/zenodo.25069691; the publication-family concept DOI is 10.5281/zenodo.25069690. Both DOIs identify that 0.3.0 working-paper edition, not this 0.3.1 source edition. The v0.3.0 GitHub release identifies the tagged prior software. See CHANGELOG.md for release history. Code is Apache-2.0; authored prose and original figure designs are CC-BY-4.0."
+}

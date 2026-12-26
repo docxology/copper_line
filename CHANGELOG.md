@@ -6,7 +6,7 @@ Harden archive loading across fields: `load_archive` now requires the archive re
 
 Escape backslashes, line breaks, tabs, and non-breaking spaces in displayed pool identities and units before SVG wrapping and XML emission so distinct declarations cannot collide after SVG whitespace handling. Accessible descriptions retain the full unwrapped display values.
 
-Align version and metadata at 0.3.1, correct the canonical title in `LICENSE-PROSE` and the package docstring, reconcile `data/binding_declaration.json` content fields with the canonical family registry while retaining its pre-admission null stage and position, record the 0.3.0 release history, and align the maintenance gate list with CI and the standalone guide. The evaluator, native registry, and wire schemas are unchanged.
+Align version and metadata at 0.3.1, correct the canonical title in `LICENSE-PROSE` and the package docstring, reconcile `data/binding_declaration.json` content fields with the canonical family registry while retaining its pre-admission null stage and position, record the 0.3.0 release history, and align the maintenance gate list with CI and the standalone guide. Add `codemeta.json` and `.zenodo.json` release sidecars aligned with `CITATION.cff`, `pyproject.toml`, and the manuscript publication metadata, and verify the tracked manuscript SVG plates byte-for-byte against the native figure builder. The evaluator, native registry, and wire schemas are unchanged.
 
 ## 0.3.0
 

@@ -1,0 +1,38 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "name": "Reading Declared Resource Use and Commitments with Copper Line",
+  "description": "Copper Line helps project maintainers and reviewers read a dated allocation declaration. It reports per-pool exposure and signed headroom where the supplied bounds permit it, and records proposals, unknown amounts, and entry-level attribution separately.",
+  "version": "0.3.1",
+  "datePublished": "2026-12-24",
+  "dateModified": "2026-12-24",
+  "author": [
+    {
+      "@id": "https://orcid.org/0000-0001-6232-9096",
+      "@type": "Person",
+      "givenName": "Daniel Ari",
+      "familyName": "Friedman",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Active Inference Institute"
+      },
+      "email": "daniel@activeinference.institute"
+    }
+  ],
+  "license": [
+    "https://spdx.org/licenses/Apache-2.0"
+  ],
+  "codeRepository": "https://github.com/docxology/copper_line",
+  "repository": "https://github.com/docxology/copper_line",
+  "url": "https://github.com/docxology/copper_line",
+  "identifier": "https://github.com/docxology/copper_line",
+  "keywords": [
+    "resource allocation",
+    "interval arithmetic",
+    "burden attribution",
+    "accountability"
+  ],
+  "programmingLanguage": "Python",
+  "applicationCategory": "Research Application",
+  "softwareRequirements": "Python >=3.10"
+}

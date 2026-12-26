@@ -23,6 +23,22 @@ from test_allocation import DAY, declaration, entry, pool
 
 
 class FigureTests(unittest.TestCase):
+    def test_tracked_manuscript_svg_plates_match_builder_bytes(self):
+        source = Path(__file__).resolve().parents[1] / "examples" / "finite-time.json"
+        tracked_dir = source.parents[1] / "docs" / "manuscript" / "figures"
+        tracked = {path.name: path.read_bytes() for path in tracked_dir.glob("*.svg")}
+        self.assertEqual(set(tracked), {"copper-line-cover.svg", "copper-exposure.svg"})
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory)
+            build_all(
+                output,
+                declaration=load_declaration(source.read_bytes()),
+                as_of=DAY,
+                rasterize=False,
+            )
+            built = {path.name: path.read_bytes() for path in output.glob("*.svg")}
+        self.assertEqual(built, tracked)
+
     def test_worked_cover_uses_fixture_amounts_and_labels_partial_exposure(self):
         path = Path(__file__).resolve().parents[1] / "examples" / "finite-time.json"
         original = load_declaration(path.read_bytes())
