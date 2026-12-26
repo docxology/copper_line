@@ -34,3 +34,15 @@ metadata:
   status: "Working paper. The synthetic cases test the arithmetic contract. The software release and its qualification evidence have separate records."
   geometry: "left=0.33in,right=0.33in,top=0.55in,bottom=0.55in"
   language: "en-US"
+files:
+  - 00_abstract.md
+  - 01_introduction.md
+  - 02_method.md
+  - 02_methods.md
+  - 03_arithmetic.md
+  - 03_results.md
+  - 04_discussion.md
+  - 04_examples.md
+  - 05_limits.md
+  - 06_conclusion.md
+  - 99_references.md
