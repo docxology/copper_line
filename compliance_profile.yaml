@@ -1,5 +1,6 @@
 # Compliance profile for docxology public repositories.
-# Read by scripts/check_compliance.py; keep in sync with docs/repository-standard.md.
+# Read by the canonical checker in docxology/template_docxology_public;
+# keep in sync with docs/repository-standard.md.
 standard: docxology-public-repository-standard
 standard_version: "0.1.0"
 inherits: docxology/template
@@ -37,7 +38,7 @@ recommended_files:
 
 tests:
   minimum_test_files: 1
-  command: "pytest"
+  command: "uv run --no-sync pytest"
 
 manuscript:
   root: docs/manuscript
@@ -51,7 +52,8 @@ versioning:
     - pyproject.toml
     - CITATION.cff
     - CHANGELOG.md
-    - src/<package>/__init__.py
+    - src/copper_line/__init__.py
+  command: "uv run --no-sync pytest tests/test_publication_metadata.py"
 
 api_docs:
   directory: docs/api

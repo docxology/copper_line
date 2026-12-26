@@ -109,7 +109,7 @@ class FigureTests(unittest.TestCase):
             self.assertFalse(any(output.glob("*.provenance.json")))
 
     def test_native_json_text_cannot_claim_unrenderable_svg(self):
-        for forbidden in ("\u0000", "\ufffe"):
+        for forbidden in ("\u0000", "\ufffe", "\u000b", "\u000c"):
             with (
                 self.subTest(forbidden=repr(forbidden)),
                 tempfile.TemporaryDirectory() as directory,
@@ -125,6 +125,54 @@ class FigureTests(unittest.TestCase):
                     build_all(output, declaration=value, as_of=DAY, rasterize=False)
                 self.assertFalse((output / "figure_registry.json").exists())
                 self.assertFalse(any(output.glob("*.svg")))
+
+    def test_unicode_whitespace_display_ids_escape_and_do_not_collide(self):
+        variants = (
+            "pool a",
+            "pool\u00a0a",
+            "pool\u1680a",
+            "pool\u2003a",
+            "pool\u2028a",
+            "pool\u202fa",
+            "pool\u3000a",
+        )
+        expected = {
+            "pool a": "pool a",
+            "pool\u00a0a": "pool\\u00a0a",
+            "pool\u1680a": "pool\\u1680a",
+            "pool\u2003a": "pool\\u2003a",
+            "pool\u2028a": "pool\\u2028a",
+            "pool\u202fa": "pool\\u202fa",
+            "pool\u3000a": "pool\\u3000a",
+        }
+        namespace = {"svg": "http://www.w3.org/2000/svg"}
+        observed = {}
+        for identity in variants:
+            value = declaration(
+                tuple(
+                    replace(item, pool_id=identity, unit=identity) for item in declaration().entries
+                ),
+                (pool(pool_id=identity, unit=identity),),
+            )
+            with tempfile.TemporaryDirectory() as directory:
+                output = Path(directory)
+                build_all(output, declaration=value, as_of=DAY, rasterize=False)
+                for filename in ("copper-exposure.svg", "copper-line-cover.svg"):
+                    document = ElementTree.fromstring((output / filename).read_bytes())
+                    labels = [
+                        "".join(text.itertext())
+                        for text in document.findall(".//svg:text", namespace)
+                    ]
+                    shown = expected[identity]
+                    self.assertIn("Pool: " + shown, labels)
+                    self.assertIn("Unit: " + shown, labels)
+                    description = document.find("svg:desc", namespace).text
+                    self.assertIn("Pool: " + shown, description)
+                    self.assertIn("Unit: " + shown, description)
+                    observed.setdefault(filename, set()).add((tuple(labels), description))
+        self.assertEqual(set(observed), {"copper-exposure.svg", "copper-line-cover.svg"})
+        for filename, seen in observed.items():
+            self.assertEqual(len(seen), len(variants), filename)
 
     def test_display_ids_with_whitespace_and_backslashes_do_not_collide(self):
         variants = ("pool a", "pool\na", "pool\ta", "pool  a", "pool\\ta")

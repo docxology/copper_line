@@ -225,8 +225,13 @@ def _check_cross_field_consistency(archive: dict, policy: dict) -> None:
         raise DeclarationError("archive review date does not match report as_of")
     if canonical_json(declaration) != canonical_json(report["declaration"]):
         raise DeclarationError("archive declaration does not match report declaration")
+    if policy["declaration_schema"] != declaration["schema_version"]:
+        raise DeclarationError("archive policy declaration schema does not match declaration")
     if report["subject_id"] != declaration["subject_id"]:
         raise DeclarationError("report subject does not match declaration subject")
+    for pool in report["pools"]:
+        if pool["period_start"] > pool["period_end"]:
+            raise DeclarationError("report pool period start is after period end")
     for key in (
         "line_id",
         "native_version",

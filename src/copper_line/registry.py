@@ -1,9 +1,20 @@
 """The descriptive, non-configurable native arithmetic contract."""
 
 from dataclasses import dataclass
+from . import __version__
 from .codec import content_digest
 
-__version__ = "0.3.1"
+__all__ = [
+    "__version__",
+    "CopperRule",
+    "COPPER_RULES",
+    "EVALUATOR_VERSION",
+    "REGISTRY_VERSION",
+    "NONCLAIMS",
+    "registry_to_data",
+    "registry_digest",
+]
+
 EVALUATOR_VERSION = "copper.dimensioned-exposure/1.0"
 REGISTRY_VERSION = "copper.rules/1.0"
 

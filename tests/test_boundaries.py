@@ -270,6 +270,7 @@ class BoundaryTests(unittest.TestCase):
             subject_drift,
             lambda a: a["policy"].update(line_id="iron_line"),
             lambda a: a["policy"].update(native_version="9.0.0"),
+            lambda a: a["policy"].update(declaration_schema="copper.declaration/999"),
             lambda a: a["policy"].update(report_schema="copper.report/999"),
             lambda a: a["policy"].update(evaluator_version="foreign/1.0"),
             lambda a: a["policy"].update(registry_version="foreign/1.0"),
@@ -291,6 +292,38 @@ class BoundaryTests(unittest.TestCase):
         self.assertEqual(load_archive(payload)["policy"]["native_version"], "0.2.0")
         with self.assertRaises(DeclarationError):
             replay_archive(payload)
+
+    def test_archive_validation_checks_report_pool_period_order(self):
+        original = archive_report(read(declaration()))
+        archive = copy.deepcopy(original)
+        archive["report"]["pools"][0].update(period_start="2026-12-01", period_end="2026-11-01")
+        with self.assertRaises(DeclarationError):
+            load_archive(rehash(archive))
+
+        same_day_entries = tuple(
+            replace(
+                item,
+                period_start=DAY,
+                period_end=DAY,
+            )
+            for item in declaration().entries
+        )
+        single_day = read(declaration(same_day_entries, (pool(period_start=DAY, period_end=DAY),)))
+        payload = canonical_json(archive_report(single_day))
+        self.assertEqual(load_archive(payload)["review_date"], DAY.isoformat())
+        self.assertEqual(report_digest(replay_archive(payload)), report_digest(single_day))
+
+    def test_checked_in_examples_archive_and_replay_after_validation_changes(self):
+        examples = Path(__file__).resolve().parents[1] / "examples"
+        for path in sorted(examples.glob("*.json")):
+            with self.subTest(example=path.name):
+                report = read(load_declaration(path.read_bytes()))
+                archive = archive_report(report)
+                self.assertEqual(load_archive(canonical_json(archive)), archive)
+                self.assertEqual(
+                    report_digest(replay_archive(canonical_json(archive))),
+                    report_digest(report),
+                )
 
     def test_envelope_binds_complete_report_not_scalar(self):
         native = read(declaration())
