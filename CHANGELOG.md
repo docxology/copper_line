@@ -2,10 +2,15 @@
 
 ## [Unreleased]
 
+## [2026.12.29] (planned)
+
+- Use calendar versions for new development. Cite this source by its exact
+  Git revision and keep published editions under their original identifiers.
+
 - Adopt the docxology public-repository documentation and verification surfaces:
   complete documentation index, generated API reference, real repository-standard
   check entry points, distribution manifest coverage for the root compliance
-  files, and explicit local verification recipes. This 0.3.1 source candidate
+  files, and explicit local verification recipes. This source candidate
   remains untagged and asserts no new DOI.
 - Extend archive structural validation to declaration-schema correspondence and
   report pool period ordering, and escape all Unicode whitespace scalars in

@@ -4,7 +4,7 @@
 > under `src/copper_line/`. Do not edit by hand; verify with
 > `python scripts/build_api_docs.py --check`.
 
-Package version: `0.3.1`
+Package version: `2026.12.29`
 
 The narrative reference with validation rules and examples remains
 [`../api.md`](../api.md); this index is the machine-generated inventory of
@@ -28,7 +28,7 @@ public classes, functions, fields, methods, constants, and signatures.
 
 Source: `src/copper_line/__init__.py`
 
-Reading Declared Resource Use and Commitments with Copper Line, version 0.3.1.
+Reading Declared Resource Use and Commitments with Copper Line, version 2026.12.29.
 
 Exports: `AllocationDeclaration`, `BurdenFinding`, `CapacityFinding`, `CopperAttribution`, `CopperBasis`, `CopperCapacityState`, `CopperEntryKind`, `CopperIntakeCode`, `CopperReadState`, `CopperReport`, `IntakeFinding`, `QuantityBand`, `ResourceEntry`, `ResourcePool`, `COPPER_RULES`, `CopperRule`, `__version__`, `registry_digest`, `DeclarationError`, `canonical_json`, `content_digest`, `declaration_from_data`, `declaration_to_data`, `load_declaration`, `strict_json_loads`, `read_allocation`, `report_digest`, `report_to_data`, `archive_report`, `load_archive`, `replay_archive`, `report_envelope`, `LINE_SET_BINDING`
 

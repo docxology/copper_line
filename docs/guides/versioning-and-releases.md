@@ -1,11 +1,14 @@
 # Versioning and releases
 
-`copper_line` uses Semantic Versioning (or CalVer `YYYY.MM.DD[.N]`). The version
-must agree in `pyproject.toml`, the package `__version__` when present,
-`CITATION.cff`, and the newest released `CHANGELOG.md` heading.
+New development uses calendar versions in the form `YYYY.MM.DD`. A second
+revision on the same day adds a numeric suffix such as `.1`. The current
+development version is `2026.12.29`.
 
-Current version: `0.3.1`.
+Keep the package, project manifest, lockfile, citation, CodeMeta, Zenodo
+metadata and manuscript configuration in sync with the planned changelog
+entry. The development date records a source revision. Add publication dates
+only when releasing.
 
-Before release: regenerate derived docs, run tests, add release notes under
-`docs/releases/`, and tag only with maintainer authorization. Never move or
-delete tags or minted DOIs.
+Before release, regenerate derived documentation, run the project checks and
+add release notes under `docs/releases/`. Tags require maintainer authorization.
+Preserve existing release names, dates, tags and DOIs.
