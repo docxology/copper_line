@@ -113,7 +113,10 @@ def test_manuscript_cover_path_resolves():
     config = (ROOT / "docs" / "manuscript" / "config.yaml").read_text(encoding="utf-8")
     match = re.search(r'^\s+image:\s+"([^"]+)"$', config, re.MULTILINE)
     assert match
-    assert (ROOT / "docs" / "manuscript" / match.group(1)).is_file()
+    manuscript = ROOT / "docs" / "manuscript"
+    cover = (manuscript / match.group(1)).resolve()
+    assert cover.is_relative_to((manuscript / "figures").resolve())
+    assert cover.is_file()
 
 
 def test_checked_in_markdown_links_resolve():

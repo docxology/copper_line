@@ -8,14 +8,17 @@ The manuscript consists of `preamble.md` and numbered sections `00_abstract.md` 
 
 ## Generate figures and worked reports
 
-Install the native package in the project environment with `python -m pip install .` and install librsvg so `rsvg-convert` is on `PATH`. Run from the project root.
+Install the native package in the project environment with `python -m pip install .` and install librsvg so `rsvg-convert` is on `PATH`. Run these steps in one shell from a clean checkout of the reviewed commit. A private local clone provides the tracked inputs for Template provenance without changing the source checkout.
 
 ```sh
-python -m copper_line.figures examples/finite-time.json --as-of 2026-11-08 --output output/figures
-mkdir -p output/data
+render_parent="$(mktemp -d)"
+project_checkout="$render_parent/copper_line"
+git clone --no-hardlinks --no-tags . "$project_checkout"
+mkdir -p "$project_checkout/output/data"
+python -m copper_line.figures examples/finite-time.json --as-of 2026-11-08 --output "$project_checkout/output/figures"
 for example in finite-time widened-time separate-pools unknown-commitment; do
   python -m copper_line report "examples/$example.json" --as-of 2026-11-08 \
-    --output "output/data/copper-$example.report.json"
+    --output "$project_checkout/output/data/copper-$example.report.json"
 done
 ```
 
@@ -28,17 +31,21 @@ A clean checkout includes the [cover](figures/copper-line-cover.svg) and [exposu
 The source pages use tracked SVGs so they remain readable on GitHub. The
 native figure registry names PNGs. From the project root, prepare a fresh
 render copy using the registry filenames and verify both sets of hashes.
-Keep the source SVGs and their links unchanged.
+Template reads the cover from the project configuration. Only the temporary
+copy points to the generated PNG. The checked-in configuration and source
+pages keep their local SVG links.
 
 ```sh
-python - <<'PYTHON'
+python - "$project_checkout" <<'PYTHON'
 from pathlib import Path
 import hashlib
 import json
+import sys
 
-source = Path("docs/manuscript")
-output = Path("output/manuscript")
-figures = Path("output/figures")
+project = Path(sys.argv[1])
+source = project / "docs/manuscript"
+output = project / "output/manuscript"
+figures = project / "output/figures"
 registry = json.loads((figures / "figure_registry.json").read_text(encoding="utf-8"))
 output.mkdir(parents=True, exist_ok=True)
 paths = {}
@@ -57,6 +64,8 @@ for path in files:
     for original, rendered in paths.items():
         text = text.replace(original, rendered)
     (output / path.name).write_text(text, encoding="utf-8")
+    if path.name == "config.yaml":
+        path.write_text(text, encoding="utf-8")
 PYTHON
 ```
 
@@ -65,8 +74,6 @@ PYTHON
 Use the pinned template in a separate checkout and install its [system prerequisites](https://github.com/docxology/template/blob/87704feae0a4490ef7dad9c931d268e8c30273c2/START_HERE.md#step-0-install-prerequisites). Put a `pandoc-crossref` binary built for your Pandoc version on `PATH`. Run from the Copper project root after generating the figures and worked reports.
 
 ```sh
-project_checkout="$(pwd -P)"
-render_parent="$(mktemp -d)"
 git clone https://github.com/docxology/template.git "$render_parent/template"
 cd "$render_parent/template"
 git checkout --detach 87704feae0a4490ef7dad9c931d268e8c30273c2
@@ -77,6 +84,6 @@ uv run --no-sync python scripts/pipeline/stage_03_render.py --project working/co
 uv run --no-sync python scripts/pipeline/stage_04_validate.py --project working/copper_line
 ```
 
-Open `output/pdf/copper_line_combined.pdf`, `output/web/index.html`, and `output/epub/copper_line_combined.epub` in the Copper checkout. Check the cover and the synthetic exposure example in the rendered files, including the example figure's alternative text in HTML and EPUB.
+Open `output/pdf/copper_line_combined.pdf`, `output/web/index.html`, and `output/epub/copper_line_combined.epub` under `$project_checkout`. Check the cover and the synthetic exposure example in the rendered files, including the example figure's alternative text in HTML and EPUB.
 
 Keep `output/reports/validation_report.json` and `output/reports/rendered_provenance.json` with the local artifacts. Native package CI provides separate source and figure evidence. Publication or disclosure requires a separate owner-authorized workflow and review of the exact rendered files.
