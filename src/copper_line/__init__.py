@@ -1,6 +1,6 @@
-"""Reading Declared Resource Use and Commitments with Copper Line, version 0.3.1."""
+"""Reading Declared Resource Use and Commitments with Copper Line, version 2026.12.29."""
 
-__version__ = "0.3.1"
+__version__ = "2026.12.29"
 
 from .model import (
     AllocationDeclaration,

@@ -98,7 +98,7 @@ wheels = [
 
 [[package]]
 name = "copper-line"
-version = "0.3.1"
+version = "2026.12.29"
 source = { editable = "." }
 
 [package.optional-dependencies]

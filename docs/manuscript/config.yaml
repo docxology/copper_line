@@ -1,11 +1,11 @@
 paper:
   title: "Reading Declared Resource Use and Commitments with Copper Line"
-  subtitle: "A finite-resource snapshot reader, source version 0.3.1"
+  subtitle: "A finite-resource snapshot reader, source version 2026.12.29"
   cover:
     image: "figures/copper-line-cover.svg"
     alt: "Worked synthetic snapshot. Declare eight November person-hours, add two hours used and five remaining, then read exposure seven and signed headroom one person-hour. Proposals have separate fields."
-  version: "0.3.1"
-  date: "2026-12-24"
+  version: "2026.12.29"
+  date: "2026-12-29"
 authors:
   - name: "Daniel Ari Friedman"
     orcid: "0000-0001-6232-9096"
@@ -13,9 +13,11 @@ authors:
     affiliation: "Active Inference Institute"
     corresponding: true
 publication:
-  doi: "10.5281/zenodo.25069690"
-  version_doi: "10.5281/zenodo.25069691"
-  version_record: "https://zenodo.org/records/25069691"
+  release_status: "unreleased"
+  archived_version: "0.3.0"
+  archived_family_doi: "10.5281/zenodo.25069690"
+  archived_version_doi: "10.5281/zenodo.25069691"
+  archived_version_record: "https://zenodo.org/records/25069691"
   github_repository: "docxology/copper_line"
 keywords:
   - "finite resources"

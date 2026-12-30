@@ -3,9 +3,8 @@
   "@type": "SoftwareSourceCode",
   "name": "Reading Declared Resource Use and Commitments with Copper Line",
   "description": "Copper Line helps project maintainers and reviewers read a dated allocation declaration. It reports per-pool exposure and signed headroom where the supplied bounds permit it, and records proposals, unknown amounts, and entry-level attribution separately.",
-  "version": "0.3.1",
-  "datePublished": "2026-12-24",
-  "dateModified": "2026-12-24",
+  "version": "2026.12.29",
+  "dateModified": "2026-12-29",
   "author": [
     {
       "@id": "https://orcid.org/0000-0001-6232-9096",

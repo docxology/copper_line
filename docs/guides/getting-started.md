@@ -1,6 +1,6 @@
 # Getting started
 
-Source version 0.3.1 (2026-12-24)
+Source version 2026.12.29 (2026-12-29)
 
 ## Install and run
 

@@ -89,7 +89,10 @@ def _config_value(section: str, key: str) -> str:
 
 def test_current_version_and_date_agree_across_metadata():
     version = __version__
-    date = _cff_value("date-released")
+    date = version[:10].replace(".", "-")
+    assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", date)
+    assert not re.search(r"^date-released:", _citation(), re.M)
+    assert _config_value("publication", "release_status") == "unreleased"
     zenodo = _zenodo()
     codemeta = _codemeta()
     assert _project_value("version") == version
@@ -98,10 +101,10 @@ def test_current_version_and_date_agree_across_metadata():
     assert zenodo["version"] == version
     assert codemeta["version"] == version
     assert _config_value("paper", "date") == date
-    assert zenodo["publication_date"] == date
-    assert codemeta["datePublished"] == date
+    assert "publication_date" not in zenodo
+    assert "datePublished" not in codemeta
     assert codemeta["dateModified"] == date
-    assert f"## {version} — {date}" in CHANGELOG.read_text(encoding="utf-8")
+    assert f"## [{version}] (planned)" in CHANGELOG.read_text(encoding="utf-8")
 
 
 def test_license_and_repository_agree_across_metadata():
@@ -150,8 +153,12 @@ def test_working_paper_doi_is_historical_not_current_version():
     assert re.search(r'^\s+version:\s*"0\.3\.0"\s*$', preferred, re.M)
     assert re.search(r'^\s+date-released:\s*"2026-12-10"\s*$', preferred, re.M)
     assert f'value: "{FAMILY_DOI}"' in preferred
-    assert _config_value("publication", "doi") == FAMILY_DOI
-    assert _config_value("publication", "version_doi") == WORKING_PAPER_DOI
+    assert not re.search(
+        r"^  (?:version_doi|version_record|doi):", CONFIG.read_text(encoding="utf-8"), re.M
+    )
+    assert _config_value("publication", "archived_version") == "0.3.0"
+    assert _config_value("publication", "archived_family_doi") == FAMILY_DOI
+    assert _config_value("publication", "archived_version_doi") == WORKING_PAPER_DOI
 
     zenodo = _zenodo()
     codemeta = _codemeta()

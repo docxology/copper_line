@@ -12,8 +12,7 @@
   ],
   "license": "Apache-2.0",
   "access_right": "open",
-  "version": "0.3.1",
-  "publication_date": "2026-12-24",
+  "version": "2026.12.29",
   "keywords": [
     "resource allocation",
     "interval arithmetic",
@@ -47,5 +46,5 @@
       "scheme": "doi"
     }
   ],
-  "notes": "Source metadata for version 0.3.1, dated 2026-12-24; a source declaration is not a release or deposit receipt, and no DOI is claimed for 0.3.1. The December 10, 2026 working paper is version 0.3.0 and has version DOI 10.5281/zenodo.25069691; the publication-family concept DOI is 10.5281/zenodo.25069690. Both DOIs identify that 0.3.0 working-paper edition, not this 0.3.1 source edition. The v0.3.0 GitHub release identifies the tagged prior software. See CHANGELOG.md for release history. Code is Apache-2.0; authored prose and original figure designs are CC-BY-4.0."
+  "notes": "Development metadata dated 2026-12-29. This source remains unreleased and no DOI is claimed for 2026.12.29. The December 10, 2026 working paper is version 0.3.0 and has version DOI 10.5281/zenodo.25069691; the publication-family concept DOI is 10.5281/zenodo.25069690. Both DOIs identify that 0.3.0 working-paper edition, not the current development source. The v0.3.0 GitHub release identifies the tagged prior software. See CHANGELOG.md for release history. Code is Apache-2.0; authored prose and original figure designs are CC-BY-4.0."
 }
