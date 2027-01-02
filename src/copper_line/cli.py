@@ -56,6 +56,11 @@ def main(argv: list[str] | None = None) -> int:
         if args.output is None:
             sys.stdout.buffer.write(encoded)
         else:
+            try:
+                if args.output.samefile(args.input):
+                    raise ValueError("--output must identify a different file from the input")
+            except FileNotFoundError:
+                pass
             args.output.write_bytes(encoded)
         return 1 if report.state is CopperReadState.COPPER_INPUT_REJECTED else 0
     except (DeclarationError, OSError, ValueError, RecursionError) as error:

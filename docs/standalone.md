@@ -13,7 +13,7 @@ copper-line replay archive.json --output replayed-report.json
 copper-line envelope examples/finite-time.json --as-of 2026-11-08 --output envelope.json
 ```
 
-Every command also works through `python -m copper_line`. Output is canonical UTF-8 JSON followed by one newline. Omit `--output` to write to stdout. No directories are implicitly created for report output. Source-reference values are stored, never fetched. An omitted source reference is permitted for disclosure-reviewed synthetic export, not approval to publish a real private reading.
+Every command also works through `python -m copper_line`. Output is canonical UTF-8 JSON followed by one newline. Choose a separate file for `--output`, or omit it to write to stdout. No directories are implicitly created for report output. Source-reference values are stored, never fetched. An omitted source reference is permitted for disclosure-reviewed synthetic export, not approval to publish a real private reading.
 
 Integer quantities and signed report headroom are lossless decimal JSON numbers without a native digit-count bound. Native parsing, output, hashing, and figure display do not depend on or change Python's process-wide integer-string conversion limit. Downstream consumers must retain exact integers and admit their decimal length; converting through floats, strings, or a decoder's smaller integer domain does not preserve the native contract.
 
