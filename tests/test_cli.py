@@ -35,6 +35,29 @@ def test_cli_report_archive_replay_envelope_and_rejection(tmp_path, capsysbinary
     assert json.loads(capsysbinary.readouterr().out)["read_state"] == "COPPER_INPUT_REJECTED"
 
 
+def test_cli_replay_preserves_input_when_output_aliases_it(tmp_path, capsysbinary):
+    source = tmp_path / "input.json"
+    source.write_text(canonical_json(declaration_to_data(declaration())), encoding="utf-8")
+    archive = tmp_path / "archive.json"
+    assert main(["archive", str(source), "--as-of", "2026-11-08", "--output", str(archive)]) == 0
+    original = archive.read_bytes()
+    alias = tmp_path / "alias.json"
+    alias.hardlink_to(archive)
+
+    for output in (archive, alias):
+        assert main(["replay", str(archive), "--output", str(output)]) == 2
+        captured = capsysbinary.readouterr()
+        assert captured.out == b""
+        assert json.loads(captured.err)["detail"] == (
+            "--output must identify a different file from the input"
+        )
+        assert archive.read_bytes() == original
+        assert alias.read_bytes() == original
+
+    assert main(["replay", str(archive)]) == 0
+    assert capsysbinary.readouterr().out
+
+
 def test_cli_errors_never_emit_numeric_success(tmp_path, capsysbinary):
     source = tmp_path / "input.json"
     for payload, review in ((b"\xff", "2026-11-08"), (b"{}", "2026-11-08")):
