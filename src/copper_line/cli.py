@@ -2,13 +2,38 @@
 
 import argparse
 from pathlib import Path
+import stat
 import sys
+import tempfile
 from .archive import archive_report, replay_archive
 from .codec import DeclarationError, canonical_json, exact_date, load_declaration
 from .envelope import report_envelope
 from .evaluator import read_allocation
 from .model import CopperReadState
 from .report import report_to_data
+
+
+def _write_output(path: Path, content: bytes) -> None:
+    """Replace an output file only after the complete result is written."""
+    target = path.resolve()
+    try:
+        previous = target.stat()
+    except FileNotFoundError:
+        previous = None
+    if previous is not None and not stat.S_ISREG(previous.st_mode):
+        raise OSError("--output must identify a regular file")
+
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(dir=target.parent, delete=False) as output:
+            temporary = Path(output.name)
+            output.write(content)
+        if previous is not None:
+            temporary.chmod(previous.st_mode & 0o777)
+        temporary.replace(target)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -61,7 +86,7 @@ def main(argv: list[str] | None = None) -> int:
                     raise ValueError("--output must identify a different file from the input")
             except FileNotFoundError:
                 pass
-            args.output.write_bytes(encoded)
+            _write_output(args.output, encoded)
         return 1 if report.state is CopperReadState.COPPER_INPUT_REJECTED else 0
     except (DeclarationError, OSError, ValueError, RecursionError) as error:
         diagnostic = {

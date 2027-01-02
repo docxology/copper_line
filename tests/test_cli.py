@@ -1,6 +1,10 @@
 import hashlib
 import json
 from pathlib import Path
+import subprocess
+import sys
+
+import pytest
 
 from copper_line import canonical_json, declaration_to_data
 from copper_line.cli import main
@@ -84,3 +88,30 @@ def test_cli_errors_never_emit_numeric_success(tmp_path, capsysbinary):
         captured = capsysbinary.readouterr()
         assert captured.out == b""
         assert json.loads(captured.err)["error"] == "COPPER_DECLARATION_ERROR"
+
+
+def test_archive_preserves_existing_output_on_short_write(tmp_path):
+    pytest.importorskip("resource")
+    source = tmp_path / "input.json"
+    source.write_text(canonical_json(declaration_to_data(declaration())), encoding="utf-8")
+    output = tmp_path / "archive.json"
+    args = ["archive", str(source), "--as-of", "2026-11-08", "--output", str(output)]
+    assert main(args) == 0
+    original = output.read_bytes()
+    assert len(original) > 512
+    completed = subprocess.run(
+        [
+            sys.executable,
+            "-c",
+            "import resource, signal, sys; "
+            "signal.signal(signal.SIGXFSZ, signal.SIG_IGN); "
+            "resource.setrlimit(resource.RLIMIT_FSIZE, (512, 512)); "
+            "from copper_line.cli import main; sys.exit(main(sys.argv[1:]))",
+            *args,
+        ],
+        capture_output=True,
+        check=False,
+    )
+    assert completed.returncode == 2, completed.stderr
+    assert output.read_bytes() == original
+    assert set(tmp_path.iterdir()) == {source, output}
